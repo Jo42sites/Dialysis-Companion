@@ -2167,3 +2167,18 @@ html { scroll-behavior: auto; }
   background: #206b46 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4 9-10'/%3E%3C/svg%3E") center/11px no-repeat;
 }
 .traffic-card .traffic-dot { display: none; }
+
+/* Support page: cards and FAQ read as separate objects */
+.v2-doc .card { border-radius: 14px; }
+.v2-doc details.accordion {
+  border: 1px solid var(--line); border-radius: 12px; background: var(--paper);
+  margin-bottom: .45rem; overflow: hidden;
+}
+.v2-doc details.accordion summary {
+  padding: .7rem .9rem; font-weight: 700; font-size: .9rem; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+}
+.v2-doc details.accordion summary::after { content: "+"; color: var(--teal); font-weight: 800; }
+.v2-doc details.accordion[open] summary { background: var(--mint); }
+.v2-doc details.accordion[open] summary::after { content: "–"; }
+.v2-doc details.accordion .accordion-body { padding: .2rem .9rem .8rem; font-size: .86rem; }
