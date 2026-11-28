@@ -484,37 +484,32 @@
       ];
       const printArea = $('#printArea');
       const left = [
+        ['Name', data.name], ['Birthday', data.birthday], ['Age', data.age],
         ['Access', data.access], ['Fluid limit', data.limit ? data.limit + ' mL/day' : ''],
         ['Schedule', data.schedule], ['Doctor', data.doctor], ['Unit phone', data.unit],
         ['Emerg contact', data.emergency], ['Allergy', data.allergy]
       ];
       const cell = ([k, v]) => '<div class="kv"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
       const css = '<style>' +
-        '.dc-card{width:85.6mm;height:54mm;box-sizing:border-box;padding:3mm;background:#fff;color:#111;' +
-        'font-family:Arial,Helvetica,sans-serif;font-size:5.6pt;line-height:1.2;display:flex;flex-direction:column;' +
+        '.dc-card{width:85.6mm;height:54mm;box-sizing:border-box;padding:2.6mm;background:#fff;color:#111;' +
+        'font-family:Arial,Helvetica,sans-serif;font-size:5.2pt;line-height:1.2;display:flex;flex-direction:column;' +
         'border:.3mm solid #111;border-radius:2mm;overflow:hidden}' +
         '.dc-card *{box-sizing:border-box}' +
-        '.dc-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.3mm solid #111;padding-bottom:.6mm;margin-bottom:1mm}' +
-        '.dc-head strong{font-size:8pt}.dc-head span{font-size:5pt;color:#666}' +
-        '.dc-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:0 1.6mm;flex:1 1 auto;min-height:0;overflow:hidden}' +
-        '.dc-col{display:flex;flex-direction:column;gap:.25mm;overflow:hidden}' +
+        '.dc-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.3mm solid #111;padding-bottom:.5mm;margin-bottom:1mm}' +
+        '.dc-head strong{font-size:7.8pt}.dc-head span{font-size:4.9pt;color:#666}' +
+        '.dc-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:0 1.8mm;flex:1 1 auto;min-height:0;overflow:hidden}' +
+        '.dc-col{display:flex;flex-direction:column;gap:.45mm;overflow:hidden}' +
         '.dc-col-meds{border-left:.2mm solid #bbb;padding-left:1.6mm}' +
-        '.kv{display:grid;grid-template-columns:13mm 1fr;gap:.5mm;font-size:5.1pt}' +
+        '.kv{display:grid;grid-template-columns:13mm 1fr;gap:.5mm;font-size:5.2pt}' +
         '.kv .k{color:#555}.kv .v{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-        '.kv-name{display:grid;grid-template-columns:12mm 1fr;gap:.6mm;font-size:6pt}' +
-        '.kv-pair{display:grid;grid-template-columns:12mm 1fr 8mm 1fr;gap:.6mm;font-size:5.4pt}' +
-        '.kv-pair .k{color:#555}.kv-pair .v{font-weight:700}' +
-        '.dc-col-meds .k{font-size:5pt;color:#555;display:block;margin-bottom:.4mm}' +
-        '.med-lines{font-size:5.2pt;line-height:1.25;white-space:normal;overflow:hidden}' +
-        '.dc-notes{margin:.3mm 0;border:.25mm solid #444;border-radius:1mm;padding:.6mm;display:grid;grid-template-columns:9mm 1fr;gap:.5mm;max-height:7mm;overflow:hidden}' +
-        '.dc-notes .k{font-size:5pt;color:#555}.note-lines{font-size:5.2pt;line-height:1.2;white-space:normal}' +
-        '.dc-foot{font-size:4.8pt;line-height:1.15;border-top:.3mm solid #111;padding-top:.5mm;margin-top:auto}' +
+        '.dc-col-meds .k{font-size:4.9pt;color:#555;display:block;margin-bottom:.5mm}' +
+        '.med-lines{font-size:5.1pt;line-height:1.3;white-space:normal}' +
+        '.dc-notes{margin:.5mm 0 0;border:.25mm solid #444;border-radius:1mm;padding:.6mm;display:grid;grid-template-columns:9mm 1fr;gap:.5mm;max-height:7mm;overflow:hidden}' +
+        '.dc-notes .k{font-size:4.9pt;color:#555}.note-lines{font-size:5.1pt;line-height:1.25;white-space:normal}' +
+        '.dc-foot{font-size:4.7pt;line-height:1.15;border-top:.3mm solid #111;padding-top:.5mm;margin-top:.8mm}' +
         '</style>';
       printArea.innerHTML = css + '<div class="dc-card">' +
         '<div class="dc-head"><strong>Dialysis Card</strong><span>Emergency medical card</span></div>' +
-        '<div class="kv-name"><span class="k">Name</span><span class="v">' + esc(data.name) + '</span></div>' +
-        '<div class="kv"><span class="k">Birthday</span><span class="v">' + esc(data.birthday) + '</span></div>' +
-        '<div class="kv" style="margin-bottom:.6mm"><span class="k">Age</span><span class="v">' + esc(data.age) + '</span></div>' +
         '<div class="dc-cols">' +
           '<div class="dc-col">' + left.map(cell).join('') + '</div>' +
           '<div class="dc-col dc-col-meds"><span class="k">Medicines</span><div class="med-lines">' + esc(data.meds) + '</div></div>' +
