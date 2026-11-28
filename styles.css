@@ -2182,3 +2182,11 @@ html { scroll-behavior: auto; }
 .v2-doc details.accordion[open] summary { background: var(--mint); }
 .v2-doc details.accordion[open] summary::after { content: "–"; }
 .v2-doc details.accordion .accordion-body { padding: .2rem .9rem .8rem; font-size: .86rem; }
+
+/* PhilHealth: the three figures read as tiles, packages as cards */
+.stat-grid.three .stat { border-top: 3px solid var(--teal); background: #fffdf8; }
+.stat-grid.three .stat:nth-child(2) { border-top-color: var(--gold); }
+.stat-grid.three .stat:nth-child(3) { border-top-color: var(--coral); }
+.stat-grid.three .big { color: var(--teal-dark); letter-spacing: -.02em; }
+.pkg { background: #fff; border-radius: 12px; }
+.pkg strong { font-size: .88rem; }
