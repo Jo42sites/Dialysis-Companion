@@ -2145,3 +2145,6 @@ html { scroll-behavior: auto; }
 
 /* Force the number and label onto one line, even in narrow cards */
 .step-meta { flex-wrap: nowrap; white-space: nowrap; }
+
+.step-meta { display: block; }
+.step-meta .step-num { display: inline; background: var(--ink); color: #fff; border-radius: 999px; padding: 0 .4rem; margin-right: .2rem; }
