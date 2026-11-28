@@ -2148,3 +2148,22 @@ html { scroll-behavior: auto; }
 
 .step-meta { display: block; }
 .step-meta .step-num { display: inline; background: var(--ink); color: #fff; border-radius: 999px; padding: 0 .4rem; margin-right: .2rem; }
+
+/* Emergency: stronger visual hierarchy for the three traffic levels */
+.traffic-grid { gap: .7rem; }
+.traffic-card { padding: 1rem 1.1rem; border-radius: 14px; }
+.traffic-card h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; }
+.traffic-card.red h3 { font-size: 1.15rem; letter-spacing: -.01em; }
+.traffic-card.red h3::before {
+  content: ""; width: 24px; height: 24px; flex: none; border-radius: 50%;
+  background: #b42318 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 7v6M12 17v.1'/%3E%3C/svg%3E") center/14px no-repeat;
+}
+.traffic-card.amber h3::before {
+  content: ""; width: 18px; height: 18px; flex: none; border-radius: 50%;
+  background: #e3a63a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 8v4M12 16v.1'/%3E%3C/svg%3E") center/11px no-repeat;
+}
+.traffic-card.green h3::before {
+  content: ""; width: 18px; height: 18px; flex: none; border-radius: 50%;
+  background: #206b46 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4 9-10'/%3E%3C/svg%3E") center/11px no-repeat;
+}
+.traffic-card .traffic-dot { display: none; }
