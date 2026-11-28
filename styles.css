@@ -2138,3 +2138,7 @@ html { scroll-behavior: auto; }
 .step-list { margin: 0; padding-left: 1rem; }
 .step-list li { font-size: .82rem; line-height: 1.45; margin-bottom: .2rem; }
 @media (max-width: 700px) { .steps-grid { grid-template-columns: 1fr; } }
+
+/* Step number sits on the same line as the time label */
+.step-meta { display: flex; align-items: center; gap: .35rem; }
+.step-meta .tl, .step-meta .en { display: inline; }
