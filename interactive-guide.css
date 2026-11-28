@@ -215,3 +215,13 @@
   }
   .interactive-guide-page .header-inner > div { order: 0; }
 }
+
+/* Lab tiles: clearer selection state */
+.lab-result-row { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; }
+.lab-result-row legend { font-weight: 800; color: var(--ink); }
+.lab-range-choices label { border: 1px solid var(--line-strong); background: #fff; border-radius: 999px; }
+.lab-range-choices label:hover { border-color: var(--teal); color: var(--teal-dark); }
+.lab-range-choices label:has(input:checked) { background: var(--red-soft); border-color: #f2b8b5; color: #991b1b; font-weight: 700; }
+.symptom-option { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.symptom-option:hover { border-color: var(--teal); }
+.symptom-option:has(input:checked) { background: var(--teal-soft); border-color: var(--teal); }
