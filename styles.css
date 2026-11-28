@@ -2142,3 +2142,6 @@ html { scroll-behavior: auto; }
 /* Step number sits on the same line as the time label */
 .step-meta { display: flex; align-items: center; gap: .35rem; }
 .step-meta .tl, .step-meta .en { display: inline; }
+
+/* Force the number and label onto one line, even in narrow cards */
+.step-meta { flex-wrap: nowrap; white-space: nowrap; }
