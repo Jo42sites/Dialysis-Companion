@@ -6,7 +6,7 @@
   <meta name="description" content="Tools for dialysis caregivers, your personal dialysis card, and common questions.">
   <meta name="theme-color" content="#0d6b61">
   <title>Aking dialysis card | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles.css?v=20261201t">
+  <link rel="stylesheet" href="styles.css?v=20261201u">
 </head>
 <body>
   <a class="skip-link" href="#main">Lumaktaw sa nilalaman / Skip to content</a>
@@ -139,14 +139,14 @@
             </div>
             <div class="form-grid">
               <div class="field"><label for="planName"><span class="tl">Pangalan</span><span class="en">Name</span></label><input id="planName" name="name" autocomplete="off" placeholder="Juan Dela Cruz"></div>
-              <div class="field"><label for="planType"><span class="tl">Uri ng dialysis</span><span class="en">Type</span></label><select id="planType" name="type"><option value="">—</option><option data-tl="Hemodialysis sa center" data-en="Center hemodialysis">Center hemodialysis</option><option>Home hemodialysis</option><option>Peritoneal dialysis (CAPD)</option><option>Peritoneal dialysis (APD)</option><option>Transplant</option><option>Conservative care</option></select></div>
+              <div class="field"><label for="planBirthday">Birthday</label><input id="planBirthday" name="birthday" type="date"></div>
+              <div class="field"><label for="planAge">Age</label><input id="planAge" name="age" inputmode="numeric" placeholder="e.g., 54"></div>
               <div class="field"><label for="planAccess">Access</label><select id="planAccess" name="access"><option value="">—</option><option>AV fistula</option><option>AV graft</option><option>Central catheter</option><option>PD catheter</option><option>None yet</option></select></div>
-              <div class="field"><label for="planDry">Dry weight / target (kg)</label><input id="planDry" name="dry" inputmode="decimal" placeholder="e.g., 55.0"></div>
               <div class="field"><label for="planLimit">Fluid limit (mL/day)</label><input id="planLimit" name="limit" inputmode="numeric" placeholder="e.g., 800"></div>
               <div class="field"><label for="planSchedule"><span class="tl">Iskedyul</span><span class="en">Schedule</span></label><input id="planSchedule" name="schedule" placeholder="e.g., Mon/Wed/Fri, 7 AM"></div>
               <div class="field"><label for="planDoctor">Nephrologist / Doctor</label><input id="planDoctor" name="doctor" placeholder="Dr. Maria Santos"></div>
               <div class="field"><label for="planUnit">Unit phone</label><input id="planUnit" name="unit" inputmode="tel" placeholder="e.g., 0917 000 0000"></div>
-              <div class="field"><label for="planEmergency">Emergency contact</label><input id="planEmergency" name="emergency" inputmode="tel" placeholder="Name and number"></div>
+              <div class="field"><label for="planEmergency">Emergency no.</label><input id="planEmergency" name="emergency" inputmode="tel" placeholder="Name and number"></div>
               <div class="field"><label for="planAllergy">Allergies</label><input id="planAllergy" name="allergy" placeholder="e.g., penicillin"></div>
               <div class="field full"><label for="planMeds"><span class="tl">Mga gamot</span><span class="en">Medicines</span></label><textarea id="planMeds" name="meds" rows="2" placeholder="e.g., amlodipine 5 mg morning; calcium acetate with meals"></textarea></div>
               <div class="field full"><label for="planNotes"><span class="tl">Paalala</span><span class="en">Notes</span></label><textarea id="planNotes" name="notes" rows="2" placeholder="e.g., iodine allergy; diabetes; prefer left arm"></textarea></div>
@@ -204,6 +204,6 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app.js?v=20261201t"></script>
+  <script src="app.js?v=20261201u"></script>
 </body>
 </html>

@@ -484,10 +484,9 @@
       ];
       const printArea = $('#printArea');
       const left = [
-        ['Name', data.name], ['Type', data.type], ['Access', data.access],
-        ['Dry weight', data.dry ? data.dry + ' kg' : ''], ['Fluid limit', data.limit ? data.limit + ' mL/day' : ''],
+        ['Access', data.access], ['Fluid limit', data.limit ? data.limit + ' mL/day' : ''],
         ['Schedule', data.schedule], ['Doctor', data.doctor], ['Unit phone', data.unit],
-        ['Emergency', data.emergency], ['Allergy', data.allergy]
+        ['Emergency no.', data.emergency], ['Allergy', data.allergy]
       ];
       const cell = ([k, v]) => '<div class="kv"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
       const css = '<style>' +
@@ -502,6 +501,9 @@
         '.dc-col-meds{border-left:.2mm solid #bbb;padding-left:1.6mm}' +
         '.kv{display:grid;grid-template-columns:12mm 1fr;gap:.6mm;font-size:5.4pt}' +
         '.kv .k{color:#555}.kv .v{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+        '.kv-name{grid-template-columns:12mm 1fr;font-size:6pt}' +
+        '.kv-pair{display:grid;grid-template-columns:12mm 1fr 8mm 1fr;gap:.6mm;font-size:5.4pt}' +
+        '.kv-pair .k{color:#555}.kv-pair .v{font-weight:700}' +
         '.dc-col-meds .k{font-size:5pt;color:#555;display:block;margin-bottom:.4mm}' +
         '.med-lines{font-size:5.2pt;line-height:1.25;white-space:normal;overflow:hidden}' +
         '.dc-notes{margin:.6mm 0;border:.25mm solid #444;border-radius:1mm;padding:.7mm;display:grid;grid-template-columns:9mm 1fr;gap:.6mm;max-height:9mm;overflow:hidden}' +
@@ -510,6 +512,10 @@
         '</style>';
       printArea.innerHTML = css + '<div class="dc-card">' +
         '<div class="dc-head"><strong>Dialysis Card</strong><span>Emergency medical card</span></div>' +
+        '<div class="kv-name"><span class="k">Name</span><span class="v">' + esc(data.name) + '</span></div>' +
+        '<div class="kv-pair" style="margin-bottom:.6mm">' +
+          '<span class="k">Birthday</span><span class="v">' + esc(data.birthday) + '</span>' +
+          '<span class="k">Age</span><span class="v">' + esc(data.age) + '</span></div>' +
         '<div class="dc-cols">' +
           '<div class="dc-col">' + left.map(cell).join('') + '</div>' +
           '<div class="dc-col dc-col-meds"><span class="k">Medicines</span><div class="med-lines">' + esc(data.meds) + '</div></div>' +
