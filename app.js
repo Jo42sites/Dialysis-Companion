@@ -501,7 +501,7 @@
         '.dc-col-meds{border-left:.2mm solid #bbb;padding-left:1.6mm}' +
         '.kv{display:grid;grid-template-columns:12mm 1fr;gap:.6mm;font-size:5.4pt}' +
         '.kv .k{color:#555}.kv .v{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-        '.kv-name{grid-template-columns:12mm 1fr;font-size:6pt}' +
+        '.kv-name{display:grid;grid-template-columns:12mm 1fr;gap:.6mm;font-size:6pt}' +
         '.kv-pair{display:grid;grid-template-columns:12mm 1fr 8mm 1fr;gap:.6mm;font-size:5.4pt}' +
         '.kv-pair .k{color:#555}.kv-pair .v{font-weight:700}' +
         '.dc-col-meds .k{font-size:5pt;color:#555;display:block;margin-bottom:.4mm}' +
@@ -521,7 +521,7 @@
           '<div class="dc-col dc-col-meds"><span class="k">Medicines</span><div class="med-lines">' + esc(data.meds) + '</div></div>' +
         '</div>' +
         '<div class="dc-notes"><span class="k">Notes</span><div class="note-lines">' + esc(data.notes) + '</div></div>' +
-        '<div class="dc-foot">EMERGENCY 911 — say the dialysis type, last session, access, dry weight, medicines and allergies.</div>' +
+        '<div class="dc-foot">EMERGENCY 911 — say the last session, access, medicines and allergies.</div>' +
         '</div>';
       const cardHtml = document.querySelector('#printArea').innerHTML;
       let modal = document.querySelector('#cardPreviewModal');
