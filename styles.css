@@ -2122,3 +2122,19 @@ html { scroll-behavior: auto; }
   width: 1.7rem; height: 1.7rem; border-radius: 10px;
   background: var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23084b45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z'/%3E%3Cpath d='M8 7h8M8 11h6'/%3E%3C/svg%3E") center / 1rem no-repeat;
 }
+
+/* Session page: four illustrated steps */
+.steps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.step-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1rem; }
+.step-top { display: flex; align-items: center; gap: .55rem; margin-bottom: .5rem; }
+.step-icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal-dark); flex: none; }
+.step-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.step-card:nth-child(2) .step-icon { background: var(--gold-soft); color: #8a5f06; }
+.step-card:nth-child(3) .step-icon { background: #e6eefb; color: #24488a; }
+.step-card:nth-child(4) .step-icon { background: #fdeee9; color: #a8402a; }
+.step-meta { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.step-num { display: inline-block; background: var(--ink); color: #fff; border-radius: 999px; padding: 0 .35rem; margin-right: .25rem; }
+.step-card h3 { margin: 0 0 .35rem; font-size: 1rem; }
+.step-list { margin: 0; padding-left: 1rem; }
+.step-list li { font-size: .82rem; line-height: 1.45; margin-bottom: .2rem; }
+@media (max-width: 700px) { .steps-grid { grid-template-columns: 1fr; } }
