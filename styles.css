@@ -2114,3 +2114,11 @@ html { scroll-behavior: auto; }
 .dc-notes { margin-top: auto; margin-bottom: .6mm; border: 0.25mm solid #444; border-radius: 1mm; padding: .7mm; display: grid; grid-template-columns: 9mm 1fr; gap: .6mm; }
 .dc-notes .note-lines { font-size: 5.4pt; line-height: 1.15; white-space: normal; }
 .dc-foot { margin-top: 0; }
+
+/* Visual pass: every section heading gets an accent and an icon */
+.v2-doc h2, .health-guide-hero h1 + * h2 { position: relative; padding-left: 2.4rem; }
+.v2-doc h2::before {
+  content: ""; position: absolute; left: 0; top: .1em;
+  width: 1.7rem; height: 1.7rem; border-radius: 10px;
+  background: var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23084b45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z'/%3E%3Cpath d='M8 7h8M8 11h6'/%3E%3C/svg%3E") center / 1rem no-repeat;
+}
