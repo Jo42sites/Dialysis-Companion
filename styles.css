@@ -2138,3 +2138,8 @@ html { scroll-behavior: auto; }
 .step-list { margin: 0; padding-left: 1rem; }
 .step-list li { font-size: .82rem; line-height: 1.45; margin-bottom: .2rem; }
 @media (max-width: 700px) { .steps-grid { grid-template-columns: 1fr; } }
+
+/* Access tabs with icons instead of plain text pills */
+.tab { display: inline-flex; align-items: center; gap: .45rem; }
+.tab-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tab[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
