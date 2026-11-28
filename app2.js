@@ -486,7 +486,7 @@
       const left = [
         ['Access', data.access], ['Fluid limit', data.limit ? data.limit + ' mL/day' : ''],
         ['Schedule', data.schedule], ['Doctor', data.doctor], ['Unit phone', data.unit],
-        ['Emergency no.', data.emergency], ['Allergy', data.allergy]
+        ['Emerg contact', data.emergency], ['Allergy', data.allergy]
       ];
       const cell = ([k, v]) => '<div class="kv"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
       const css = '<style>' +
@@ -513,9 +513,8 @@
       printArea.innerHTML = css + '<div class="dc-card">' +
         '<div class="dc-head"><strong>Dialysis Card</strong><span>Emergency medical card</span></div>' +
         '<div class="kv-name"><span class="k">Name</span><span class="v">' + esc(data.name) + '</span></div>' +
-        '<div class="kv-pair" style="margin-bottom:.6mm">' +
-          '<span class="k">Birthday</span><span class="v">' + esc(data.birthday) + '</span>' +
-          '<span class="k">Age</span><span class="v">' + esc(data.age) + '</span></div>' +
+        '<div class="kv"><span class="k">Birthday</span><span class="v">' + esc(data.birthday) + '</span></div>' +
+        '<div class="kv" style="margin-bottom:.6mm"><span class="k">Age</span><span class="v">' + esc(data.age) + '</span></div>' +
         '<div class="dc-cols">' +
           '<div class="dc-col">' + left.map(cell).join('') + '</div>' +
           '<div class="dc-col dc-col-meds"><span class="k">Medicines</span><div class="med-lines">' + esc(data.meds) + '</div></div>' +
