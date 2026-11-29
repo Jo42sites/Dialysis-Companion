@@ -1924,9 +1924,8 @@ details.accordion[open] summary { background: var(--teal-soft); }
 /* Page tabs: land instantly, no smooth-scroll bounce */
 html { scroll-behavior: auto; }
 
-/* Five checks: one row on desktop, dot beside the name */
+/* Five checks: dot beside the name */
 .watch-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-@media (max-width: 980px) { .watch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .watch-card { display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: .4rem; align-items: center; padding: .55rem .65rem .5rem; }
 .watch-card h3 { grid-column: 2; margin: 0; font-size: .8rem; }
 .watch-card p { grid-column: 2; }
@@ -1980,10 +1979,13 @@ html { scroll-behavior: auto; }
 .symptom-option { padding: .3rem .45rem; font-size: .8rem; }
 .symptom-form fieldset { gap: .3rem; }
 
-/* Last row of the five checks sits centred */
-.watch-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
-.watch-card { flex: 1 1 30%; max-width: 32.5%; }
-@media (max-width: 760px) { .watch-card { flex: 1 1 46%; max-width: 48%; } }
+/* The five checks run in one row */
+.watch-grid { display: flex; flex-wrap: nowrap; justify-content: center; gap: .45rem; }
+.watch-card { flex: 1 1 0; min-width: 0; max-width: none; }
+@media (max-width: 760px) {
+  .watch-grid { flex-wrap: wrap; }
+  .watch-card { flex: 1 1 46%; max-width: 48%; }
+}
 
 /* Section tabs on other pages match the page tabs */
 .section-nav a { background: #fff; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); }
