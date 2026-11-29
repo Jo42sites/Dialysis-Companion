@@ -2223,3 +2223,11 @@ main section[id], main [id="faq"], #care-plan, #family { scroll-margin-top: 104p
 .home-def .modality-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
 .home-note { margin-top: .7rem; }
 @media (max-width: 700px) { .home-def .modality-grid { grid-template-columns: 1fr; } }
+
+/* Home: compact dialysis-type cards */
+.home-def-types { margin: 0 0 .4rem; font-size: .82rem; font-weight: 700; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.home-def .modality { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: .6rem; align-items: start; padding: .55rem .7rem; }
+.home-def .modality .icon-badge { grid-row: 1 / span 2; margin: 0; width: 30px; height: 30px; border-radius: 10px; }
+.home-def .modality .icon-badge svg { width: 16px; height: 16px; }
+.home-def .modality h3 { margin: 0; font-size: .86rem; }
+.home-def .modality p { margin: .1rem 0 0; font-size: .74rem; line-height: 1.35; }
