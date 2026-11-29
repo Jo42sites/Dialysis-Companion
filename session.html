@@ -6,13 +6,21 @@
   <meta name="description" content="Learn about dialysis, dialysis-day routines, and access care.">
   <meta name="theme-color" content="#0d6b61">
   <title>Rutina para sa Session | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles2.css?v=20261203y">
+  <link rel="stylesheet" href="styles2.css?v=20261203z">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
   .main-nav a[href="records.html"] { font-weight: 800; }
   .v2-card strong { font-weight: 500; }
   .v2-card[href="records.html"] strong { font-weight: 800; }
+</style>
+<style>
+  /* selected page tab: solid, unmistakable */
+  .section-nav .tab-link.active {
+    background: #0d6b61 !important; border-color: #0d6b61 !important; color: #fff !important;
+    box-shadow: inset 0 0 0 1px #0d6b61;
+  }
+  .section-nav .tab-link { background: #fff; border: 1px solid #c9c1ae; border-radius: 999px; padding: .45rem .85rem; text-decoration: none; color: #17312e; }
 </style>
 </head>
 <body>
@@ -293,7 +301,7 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app2.js?v=20261203y"></script>
+  <script src="app2.js?v=20261203z"></script>
 <script>
   /* Always land on the page tabs instead of a remembered scroll position */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
