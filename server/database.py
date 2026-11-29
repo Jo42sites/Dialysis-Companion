@@ -159,6 +159,45 @@ def initialize_database() -> None:
             connection.execute(
                 "ALTER TABLE unit_users ADD COLUMN totp_last_step INTEGER NOT NULL DEFAULT 0"
             )
+        unit_users_sql = connection.execute(
+            "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'unit_users'"
+        ).fetchone()
+        if unit_users_sql and "co-admin" not in (unit_users_sql["sql"] or ""):
+            # Widen the role constraint so co-admins can exist.
+            connection.commit()
+            connection.execute("PRAGMA foreign_keys = OFF")
+            connection.executescript(
+                """
+                BEGIN;
+                CREATE TABLE unit_users_new (
+                  id INTEGER PRIMARY KEY AUTOINCREMENT,
+                  unit_id INTEGER NOT NULL,
+                  username TEXT NOT NULL,
+                  password_hash TEXT NOT NULL,
+                  role TEXT NOT NULL CHECK (role IN ('admin', 'co-admin', 'clinician', 'viewer')),
+                  totp_secret TEXT,
+                  totp_enabled INTEGER NOT NULL DEFAULT 0,
+                  totp_last_step INTEGER NOT NULL DEFAULT 0,
+                  is_active INTEGER NOT NULL DEFAULT 1,
+                  token_version INTEGER NOT NULL DEFAULT 0,
+                  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+                  UNIQUE (unit_id, username),
+                  FOREIGN KEY (unit_id) REFERENCES units(id) ON DELETE CASCADE
+                );
+                INSERT INTO unit_users_new
+                  (id, unit_id, username, password_hash, role, totp_secret,
+                   totp_enabled, totp_last_step, is_active, token_version, created_at)
+                  SELECT id, unit_id, username, password_hash, role, totp_secret,
+                    totp_enabled, totp_last_step, is_active, token_version, created_at
+                  FROM unit_users;
+                DROP TABLE unit_users;
+                ALTER TABLE unit_users_new RENAME TO unit_users;
+                CREATE INDEX IF NOT EXISTS idx_unit_users_unit ON unit_users(unit_id);
+                COMMIT;
+                """
+            )
+            connection.execute("PRAGMA foreign_keys = ON")
+
         legacy_units = connection.execute(
             """
             SELECT units.id, units.slug, units.password_hash FROM units

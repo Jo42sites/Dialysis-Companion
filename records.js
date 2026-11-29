@@ -712,7 +712,7 @@
   }
 
   async function loadAdminSettings() {
-    if (!state.user || state.user.role !== 'admin') return;
+    if (!state.user || (state.user.role !== 'admin' && state.user.role !== 'co-admin')) return;
     const [users, auditLog] = await Promise.all([
       serverApi('/api/units/users'),
       serverApi('/api/units/audit')
@@ -720,7 +720,7 @@
     $('#staffList').innerHTML = users.users.map((user) => `
       <div class="set-block">
         <strong>${esc(user.username)}</strong> · ${esc(user.role)}${user.active ? '' : ' · inactive'}
-        ${user.id === state.user.id || !user.active ? '' : `
+        ${user.id === state.user.id || !user.active || (user.role === 'admin' && state.user.role !== 'admin') ? '' : `
           <button class="link-btn" type="button" data-reset-mfa-user="${Number(user.id)}">Reset MFA</button>
           <button class="link-btn" type="button" data-deactivate-user="${Number(user.id)}">Deactivate</button>`}
       </div>`).join('');
@@ -754,8 +754,9 @@
     const auditSection = $('#auditList').closest('.set-block');
     const importSection = $('#legacyImportForm').closest('.set-block');
     const passwordSection = $('#accountPasswordForm').closest('.set-block');
-    if (staffSection) staffSection.hidden = state.localOnly || state.user.role !== 'admin';
-    if (auditSection) auditSection.hidden = state.localOnly || state.user.role !== 'admin';
+    const canManageStaff = state.user.role === 'admin' || state.user.role === 'co-admin';
+    if (staffSection) staffSection.hidden = state.localOnly || !canManageStaff;
+    if (auditSection) auditSection.hidden = state.localOnly || !canManageStaff;
     if (importSection) importSection.hidden = state.localOnly || state.user.role === 'viewer';
     if (passwordSection) passwordSection.hidden = state.localOnly;
     $('#localSettingsNote').hidden = !state.localOnly;
@@ -2437,7 +2438,7 @@
         });
         $('#staffForm').reset();
         await loadAdminSettings();
-        toast('Staff account created. They must enroll an authenticator at first login.');
+        toast('Staff account created. They can sign in with the password you set.');
       } catch (err) {
         error.textContent = err.message || 'Could not create the staff account.';
       }

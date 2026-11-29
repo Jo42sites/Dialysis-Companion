@@ -31,7 +31,8 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("dialysis-companion")
 
 ISSUER = "dialysis-companion-admin"
-ALLOWED_ROLES = {"admin", "clinician", "viewer"}
+ALLOWED_ROLES = {"admin", "co-admin", "clinician", "viewer"}
+STAFF_ROLES = {"admin", "co-admin"}
 MAX_BODY_BYTES = 1024 * 1024
 UNIT_SLUG_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{2,49}$")
 USERNAME_PATTERN = re.compile(r"^[a-zA-Z0-9._-]{3,50}$")
@@ -467,7 +468,13 @@ def require_admin(unit: dict[str, Any] = Depends(current_unit)) -> dict[str, Any
 
 
 def require_editor(unit: dict[str, Any] = Depends(current_unit)) -> dict[str, Any]:
-    if unit["role"] not in ("admin", "clinician"):
+    if unit["role"] not in ("admin", "co-admin", "clinician"):
+        raise HTTPException(status_code=403, detail="Insufficient permissions")
+    return unit
+
+
+def require_staff_manager(unit: dict[str, Any] = Depends(current_unit)) -> dict[str, Any]:
+    if unit["role"] not in STAFF_ROLES:
         raise HTTPException(status_code=403, detail="Insufficient permissions")
     return unit
 
@@ -1174,7 +1181,7 @@ async def update_password(
 
 @app.get("/api/units/users")
 def list_users(
-    unit: dict[str, Any] = Depends(require_admin),
+    unit: dict[str, Any] = Depends(require_staff_manager),
     connection: sqlite3.Connection = Depends(get_database),
 ) -> dict[str, Any]:
     users = connection.execute(
@@ -1190,7 +1197,7 @@ def list_users(
 @app.post("/api/units/users", status_code=201)
 async def add_user(
     request: Request,
-    unit: dict[str, Any] = Depends(require_admin),
+    unit: dict[str, Any] = Depends(require_staff_manager),
     connection: sqlite3.Connection = Depends(get_database),
 ) -> dict[str, Any]:
     body = body_object(await read_json(request))
@@ -1205,7 +1212,11 @@ async def add_user(
     if not valid_password(password):
         raise HTTPException(status_code=400, detail="Password must be 12-256 characters")
     if not isinstance(role, str) or role not in ALLOWED_ROLES:
-        raise HTTPException(status_code=400, detail="Role must be admin, clinician, or viewer")
+        raise HTTPException(
+            status_code=400, detail="Role must be admin, co-admin, clinician, or viewer"
+        )
+    if role == "admin" and unit["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Only an admin can create another admin")
 
     secret = pyotp.random_base32()
     try:
@@ -1244,7 +1255,7 @@ async def add_user(
 @app.delete("/api/units/users/{user_id}", status_code=204)
 def deactivate_user(
     user_id: int,
-    unit: dict[str, Any] = Depends(require_admin),
+    unit: dict[str, Any] = Depends(require_staff_manager),
     connection: sqlite3.Connection = Depends(get_database),
 ) -> Response:
     if user_id == unit["userId"]:
@@ -1255,6 +1266,8 @@ def deactivate_user(
     ).fetchone()
     if not target:
         raise HTTPException(status_code=404, detail="User not found")
+    if target["role"] == "admin" and unit["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Only an admin can deactivate an admin")
     if target["role"] == "admin":
         count = connection.execute(
             "SELECT count(*) AS total FROM unit_users WHERE unit_id = ? AND role = 'admin' AND is_active = 1",
@@ -1275,15 +1288,17 @@ def deactivate_user(
 @app.post("/api/units/users/{user_id}/reset-mfa")
 def reset_mfa(
     user_id: int,
-    unit: dict[str, Any] = Depends(require_admin),
+    unit: dict[str, Any] = Depends(require_staff_manager),
     connection: sqlite3.Connection = Depends(get_database),
 ) -> dict[str, Any]:
     target = connection.execute(
-        "SELECT id FROM unit_users WHERE id = ? AND unit_id = ? AND is_active = 1",
+        "SELECT id, role FROM unit_users WHERE id = ? AND unit_id = ? AND is_active = 1",
         (user_id, unit["unitId"]),
     ).fetchone()
     if not target:
         raise HTTPException(status_code=404, detail="User not found")
+    if target["role"] == "admin" and unit["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Only an admin can reset an admin account")
     secret = pyotp.random_base32()
     with immediate_transaction(connection):
         connection.execute(
@@ -1308,7 +1323,7 @@ def reset_mfa(
 
 @app.get("/api/units/audit")
 def get_audit(
-    unit: dict[str, Any] = Depends(require_admin),
+    unit: dict[str, Any] = Depends(require_staff_manager),
     connection: sqlite3.Connection = Depends(get_database),
 ) -> dict[str, Any]:
     rows = connection.execute(
