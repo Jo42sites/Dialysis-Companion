@@ -6,7 +6,7 @@
   <meta name="description" content="Tools for dialysis caregivers, your personal dialysis card, and common questions.">
   <meta name="theme-color" content="#0d6b61">
   <title>Suporta at card | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles2.css?v=20261203f">
+  <link rel="stylesheet" href="styles2.css?v=20261203g">
 </head>
 <body>
   <a class="skip-link" href="#main">Lumaktaw sa nilalaman / Skip to content</a>
@@ -68,6 +68,7 @@
         <a href="account.html"><span class="tl">Gabay sa Labs at Sintomas</span><span class="en">Labs &amp; symptoms</span></a>
         <a href="emergency.html"><span class="tl">Emergency</span><span class="en">Emergency</span></a>
         <a href="support.html" aria-current="page"><span class="tl">Suporta at card</span><span class="en">Support & card</span></a>
+        <a href="card.html"><span class="tl">Card</span><span class="en">Card</span></a>
         <a href="philhealth.html"><span class="tl">PhilHealth</span><span class="en">PhilHealth</span></a>
         <a href="records.html">HD records</a>
       </nav>
@@ -101,7 +102,6 @@
     <div class="wrap section-nav-inner">
       <span class="section-nav-label"><span class="tl">Mga pahina</span><span class="en">Pages</span></span>
       <a href="#family" class="active"><span class="tl">Pamilya at care team</span><span class="en">Family &amp; care team</span></a>
-      <a href="#care-plan"><span class="tl">Aking dialysis card</span><span class="en">My dialysis card</span></a>
       <a href="#faq">FAQ</a>
     </div>
   </nav>
@@ -197,49 +197,7 @@
       </div>
     </section>
 
-    <section class="section tint" id="care-plan">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="kicker"><span class="tl">Ihanda, i-print, itago</span><span class="en">Prepare, print, keep</span></div>
-            <h2><span class="tl">Aking dialysis card</span><span class="en">My dialysis card</span></h2>
-          </div>
-        </div>
 
-        <div class="grid" style="grid-template-columns:1fr;align-items:start">
-          <form class="tool" id="carePlanForm" novalidate>
-            <div class="tool-head">
-              <span class="icon-badge coral"><svg><use href="#i-book"/></svg></span>
-              <div>
-                <h3><span class="tl">Punan ang iyong detalye</span><span class="en">Fill in your details</span></h3>
-                <p><span class="tl">Opsyonal ang lahat. Awtomatikong naka-save habang nagta-type.</span><span class="en">All fields are optional. Saves automatically as you type.</span></p>
-              </div>
-            </div>
-            <div class="form-grid">
-              <div class="field"><label for="planName"><span class="tl">Pangalan</span><span class="en">Name</span></label><input id="planName" name="name" autocomplete="off" placeholder="Juan Dela Cruz"></div>
-              <div class="field"><label for="planBirthday">Birthday</label><input id="planBirthday" name="birthday" type="date"></div>
-              <div class="field"><label for="planAge">Age</label><input id="planAge" name="age" inputmode="numeric" placeholder="e.g., 54"></div>
-              <div class="field"><label for="planAccess">Access</label><select id="planAccess" name="access"><option value="">—</option><option>AV fistula</option><option>AV graft</option><option>Central catheter</option><option>PD catheter</option><option>None yet</option></select></div>
-              <div class="field"><label for="planLimit">Fluid limit (mL/day)</label><input id="planLimit" name="limit" inputmode="numeric" placeholder="e.g., 800"></div>
-              <div class="field"><label for="planSchedule"><span class="tl">Iskedyul</span><span class="en">Schedule</span></label><input id="planSchedule" name="schedule" placeholder="e.g., Mon/Wed/Fri, 7 AM"></div>
-              <div class="field"><label for="planDoctor">Nephrologist / Doctor</label><input id="planDoctor" name="doctor" placeholder="Dr. Maria Santos"></div>
-              <div class="field"><label for="planUnit">Unit phone</label><input id="planUnit" name="unit" inputmode="tel" placeholder="e.g., 0917 000 0000"></div>
-              <div class="field"><label for="planEmergency">Emergency no.</label><input id="planEmergency" name="emergency" inputmode="tel" placeholder="Name and number"></div>
-              <div class="field"><label for="planAllergy">Allergies</label><input id="planAllergy" name="allergy" placeholder="e.g., penicillin"></div>
-              <div class="field full"><label for="planMeds"><span class="tl">Mga gamot</span><span class="en">Medicines</span></label><textarea id="planMeds" name="meds" rows="2" placeholder="e.g., amlodipine 5 mg morning; calcium acetate with meals"></textarea></div>
-              <div class="field full"><label for="planNotes"><span class="tl">Paalala</span><span class="en">Notes</span></label><textarea id="planNotes" name="notes" rows="2" placeholder="e.g., iodine allergy; diabetes; prefer left arm"></textarea></div>
-            </div>
-            <div class="form-actions">
-              <button class="btn btn-primary btn-small" type="submit"><span class="tl">I-save</span><span class="en">Save</span></button>
-              <button class="btn btn-secondary btn-small" type="button" id="printCareCard"><span class="tl">I-print ang card</span><span class="en">Print card</span></button>
-              <button class="btn btn-secondary btn-small" type="button" id="clearCarePlan"><span class="tl">Burahin</span><span class="en">Clear</span></button>
-            </div>
-            <p class="hint" style="margin-top:9px" id="planStatus"><span class="tl">Hindi pa naka-save.</span><span class="en">Not saved yet.</span></p>
-          </form>
-
-        </div>
-      </div>
-    </section>
 
     <section class="section" id="faq">
       <div class="wrap">
@@ -347,6 +305,6 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app2.js?v=20261203f"></script>
+  <script src="app2.js?v=20261203g"></script>
 </body>
 </html>
