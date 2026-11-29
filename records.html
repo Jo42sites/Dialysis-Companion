@@ -7,8 +7,8 @@
 <meta name="description" content="Unit-based hemodialysis patient record manager with encrypted server-side storage.">
 <meta name="admin-api" content="">
 <title>HD Patient Records | Dialysis Companion</title>
-<link rel="stylesheet" href="styles2.css?v=20261204y">
-<link rel="stylesheet" href="records.css?v=20261204y">
+<link rel="stylesheet" href="styles2.css?v=20261204z">
+<link rel="stylesheet" href="records.css?v=20261204z">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
@@ -66,12 +66,18 @@
         </div>
         <div class="field">
           <label for="newPw">Password</label>
-          <input id="newPw" type="password" minlength="12" autocomplete="new-password" required>
+          <div class="pw-wrap">
+            <input id="newPw" type="password" minlength="12" autocomplete="new-password" required>
+            <button class="pw-toggle" type="button" data-toggle-pw="newPw">Show</button>
+          </div>
           <p class="hint">At least 12 characters. Use something only your team knows.</p>
         </div>
         <div class="field">
           <label for="newPw2">Confirm password</label>
-          <input id="newPw2" type="password" minlength="12" autocomplete="new-password" required>
+          <div class="pw-wrap">
+            <input id="newPw2" type="password" minlength="12" autocomplete="new-password" required>
+            <button class="pw-toggle" type="button" data-toggle-pw="newPw2">Show</button>
+          </div>
         </div>
         <label class="ack">
           <input type="checkbox" id="ackPw">
@@ -1153,6 +1159,6 @@
 <div id="printRecord" aria-hidden="true"></div>
 <div class="toast" id="recToast" role="status" aria-live="polite"></div>
 
-<script src="records.js?v=20261204y"></script>
+<script src="records.js?v=20261204z"></script>
 </body>
 </html>
