@@ -2215,3 +2215,11 @@ main section[id], main [id="faq"], #care-plan, #family { scroll-margin-top: 104p
 .main-nav a { font-weight: 500; }
 .main-nav a[href="records.html"] { font-weight: 800; }
 @media (min-width: 901px) { .v2-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Home: definition + dialysis types replace the hero */
+.home-def { padding: .8rem 0 .4rem; }
+.home-def-title { font-family: var(--serif); font-size: clamp(1.7rem, 3.6vw, 2.4rem); margin: 0 0 .3rem; }
+.home-def-lede { max-width: 62ch; margin: 0 0 .8rem; color: var(--ink-soft); font-size: .95rem; line-height: 1.5; }
+.home-def .modality-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.home-note { margin-top: .7rem; }
+@media (max-width: 700px) { .home-def .modality-grid { grid-template-columns: 1fr; } }

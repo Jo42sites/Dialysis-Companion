@@ -6,7 +6,7 @@
   <meta name="description" content="A bilingual Tagalog and English guide for dialysis patients and their families.">
   <meta name="theme-color" content="#0d6b61">
   <title>Gabay para sa Pamilyang Pilipino | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles2.css?v=20261203m">
+  <link rel="stylesheet" href="styles2.css?v=20261203n">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
@@ -70,7 +70,7 @@
       </a>
       <nav class="main-nav" aria-label="Pangunahing menu / Main menu">
         <a href="index.html" aria-current="page"><span class="tl">Simula</span><span class="en">Home</span></a>
-        <a href="dialysis.html"><span class="tl">Dialysis</span><span class="en">Dialysis</span></a>
+        <a href="session.html"><span class="tl">Dialysis session</span><span class="en">Dialysis session</span></a>
         <a href="daily-care.html"><span class="tl">Pagkain at kalusugan</span><span class="en">Food & health</span></a>
         <a href="account.html"><span class="tl">Gabay sa Labs at Sintomas</span><span class="en">Labs &amp; symptoms</span></a>
         <a href="emergency.html"><span class="tl">Emergency</span><span class="en">Emergency</span></a>
@@ -89,7 +89,7 @@
     <div class="mobile-menu" id="mobileMenu" hidden>
       <div class="mobile-menu-grid">
         <a href="index.html" aria-current="page"><span class="tl">Simula</span><span class="en">Home</span></a>
-        <a href="dialysis.html"><span class="tl">Dialysis</span><span class="en">Dialysis</span></a>
+        <a href="session.html"><span class="tl">Dialysis session</span><span class="en">Dialysis session</span></a>
         <a href="daily-care.html"><span class="tl">Pagkain at kalusugan</span><span class="en">Food & health</span></a>
         <a href="account.html"><span class="tl">Gabay sa Labs at Sintomas</span><span class="en">Labs &amp; symptoms</span></a>
         <a href="emergency.html"><span class="tl">Emergency</span><span class="en">Emergency</span></a>
@@ -108,38 +108,46 @@
     </div>
   </header>
   <main id="main">
-    <section class="v2-hero">
-      <div class="v2-hero-bg" aria-hidden="true">
-        <span class="v2-blob v2-blob-1"></span>
-        <span class="v2-blob v2-blob-2"></span>
-        <span class="v2-blob v2-blob-3"></span>
-      </div>
-      <div class="wrap v2-hero-grid">
-        <div class="v2-hero-copy">
-          <h1 class="v2-title">
-            <span class="tl">Alagaan ang bato.<br><em>Hawakan ang bawat araw.</em></span>
-            <span class="en">Care for your kidneys.<br><em>Own every day.</em></span>
-          </h1>
-          <p class="v2-note">
-            <svg aria-hidden="true"><use href="#i-shield"/></svg>
-            <span>
-              <strong><span class="tl">GABAY PARA SA PASYENTE AT PAMILYA —</span><span class="en">A GUIDE FOR PATIENTS &amp; FAMILIES —</span></strong>
-              <span class="tl"> ang dialysis team ang may huling salita.</span>
-              <span class="en"> your dialysis team has the final say.</span>
-            </span>
-          </p>
+    <section class="home-def">
+      <div class="wrap">
+        <h1 class="home-def-title"><span class="tl">Ano ang dialysis?</span><span class="en">What is dialysis?</span></h1>
+        <p class="home-def-lede"><span class="tl">Kapag hindi na makapaglinis ang bato, tinutulungan ng dialysis na alisin ang sobrang tubig at waste sa katawan. Ito ang mga uri nito.</span><span class="en">When the kidneys can no longer clean the blood, dialysis removes extra fluid and waste. These are the types.</span></p>
+        <div class="modality-grid">
+          <article class="modality">
+            <span class="icon-badge"><svg><use href="#i-kidney"/></svg></span>
+            <h3><span class="tl">HD sa center</span><span class="en">In-center HD</span></h3>
+            <p><span class="tl">2–3× linggo, 3–4 oras. Kailangan ng permanenteng access at biyahe.</span><span class="en">2–3× a week, 3–4 hours. Needs permanent access and travel.</span></p>
+          </article>
+          <article class="modality">
+            <span class="icon-badge coral"><svg><use href="#i-heart"/></svg></span>
+            <h3><span class="tl">HD sa bahay</span><span class="en">Home HD</span></h3>
+            <p><span class="tl">Mas madalas pero mas maikli. Kailangan ng training, espasyo, at kasama.</span><span class="en">More frequent but shorter. Needs training, space, and a care partner.</span></p>
+          </article>
+          <article class="modality">
+            <span class="icon-badge gold"><svg><use href="#i-drop"/></svg></span>
+            <h3><span class="tl">Peritoneal dialysis</span><span class="en">Peritoneal dialysis</span></h3>
+            <p><span class="tl">Gamit ang lining ng tiyan. Mas flexible ang oras; kailangan ng malinis na lugar at disiplina.</span><span class="en">Uses the abdominal lining. More flexible timing; needs a clean space and discipline.</span></p>
+          </article>
+          <article class="modality">
+            <span class="icon-badge green"><svg><use href="#i-shield"/></svg></span>
+            <h3><span class="tl">Kidney transplant</span><span class="en">Kidney transplant</span></h3>
+            <p><span class="tl">Pinakamalapit sa normal na function. Kailangan ng donor, surgery, at lifetime na gamot.</span><span class="en">Closest to normal function. Needs a donor, surgery, and lifelong medicines.</span></p>
+          </article>
         </div>
-
+        <p class="session-note home-note">
+          <strong><span class="tl">Bawat session ay mahalaga.</span><span class="en">Every session matters.</span></strong>
+          <span><span class="tl">Huwag laktawan o paikliin — puwedeng tumaas ang potassium at tubig sa baga. Sabihin agad sa unit kung may problema sa schedule.</span><span class="en">Do not skip one — potassium and fluid can build up.</span></span>
+        </p>
       </div>
     </section>
 
     <section class="v2-section" id="topics">
       <div class="wrap">
         <div class="v2-grid">
-          <a class="v2-card" href="dialysis.html">
+          <a class="v2-card" href="session.html">
             <span class="v2-tile v2-tile-teal"><svg aria-hidden="true"><use href="#i-kidney"/></svg></span>
             <span class="v2-card-body">
-              <strong><span class="tl">Dialysis</span><span class="en">Dialysis</span></strong>
+              <strong><span class="tl">Dialysis session</span><span class="en">Dialysis session</span></strong>
               <span class="v2-card-sub"><span class="tl">Ano ito at ano ang mangyayari sa session.</span><span class="en">What it is and what a session is like.</span></span>
             </span>
             <svg class="v2-card-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -255,6 +263,6 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app2.js?v=20261203m"></script>
+  <script src="app2.js?v=20261203n"></script>
 </body>
 </html>
