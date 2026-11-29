@@ -1998,8 +1998,9 @@
       $('#unitSlug').value = savedSlug;
       setTimeout(() => $('#pw').focus(), 80);
     } else {
-      $('#setupView').hidden = false;
-      setTimeout(() => $('#newPw').focus(), 80);
+      /* Returning staff land on sign-in; registering is the exception */
+      $('#unlockView').hidden = false;
+      setTimeout(() => $('#unitSlug').focus(), 80);
     }
 
     let flash = '';
