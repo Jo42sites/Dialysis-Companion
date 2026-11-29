@@ -6,7 +6,7 @@
   <meta name="description" content="Learn about dialysis, dialysis-day routines, and access care.">
   <meta name="theme-color" content="#0d6b61">
   <title>Rutina para sa Session | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles2.css?v=20261203x">
+  <link rel="stylesheet" href="styles2.css?v=20261203y">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
@@ -128,7 +128,7 @@
   </nav>
 
 
-    <div id="panel-session" class="tab-panel" hidden>
+    <div id="panel-session" class="page-panel" hidden>
     <section class="section tint" id="dialysis-day">
       <div class="wrap">
         <div class="steps-grid">
@@ -169,7 +169,7 @@
     </section>
     </div>
 
-    <div id="panel-access" class="tab-panel">
+    <div id="panel-access" class="page-panel">
     <section class="section" id="access">
       <div class="wrap">
         <div class="section-head">
@@ -293,7 +293,7 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app2.js?v=20261203x"></script>
+  <script src="app2.js?v=20261203y"></script>
 <script>
   /* Always land on the page tabs instead of a remembered scroll position */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -306,7 +306,7 @@
   (function () {
     var links = document.querySelectorAll('.tab-link');
     function show(id) {
-      document.querySelectorAll('.tab-panel').forEach(function (p) { p.hidden = p.id !== id; });
+      document.querySelectorAll('.page-panel').forEach(function (p) { p.hidden = p.id !== id; });
       links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-panel') === id); });
       var nav = document.getElementById('pages'); if (nav) nav.scrollIntoView({block:'start'});
     }
