@@ -1845,7 +1845,7 @@ details.accordion[open] summary { background: var(--teal-soft); }
 .v2-doc .section-nav a.active {
   background: var(--ink); border-color: var(--ink); color: #fff;
 }
-.v2-doc .section-nav a.active::after { content: "✓"; margin-left: .35rem; font-size: .72rem; }
+.v2-doc .section-nav a.active::after { content: none; }
 
 /* Colour-code each guide page tab */
 .v2-doc .section-nav a[href="dialysis.html"] { background: #e9f4f0; border-color: #b5d9cf; color: #0b5f56; }
