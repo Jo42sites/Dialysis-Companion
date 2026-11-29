@@ -1176,7 +1176,7 @@ details.accordion[open] summary { background: var(--teal-soft); }
 .emergency-checker-field:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13, 107, 97, .12); }
 .emergency-checker-form .emergency-checker-field textarea {
   flex: 1 1 220px; width: auto; min-width: 0; min-height: 44px; height: 48px;
-  padding: .5rem .6rem; border: 0; border-radius: 8px; background: transparent;
+  padding: .5rem .6rem; border: 0; border-radius: 8px; background: transparent; resize: none;
 }
 .emergency-checker-form .emergency-checker-field textarea:focus { outline: none; box-shadow: none; }
 .emergency-checker-field .emergency-checker-button { flex: 0 0 auto; }
