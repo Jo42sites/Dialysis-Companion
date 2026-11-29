@@ -22,7 +22,7 @@ if len(MEDICAL_DATA_KEY.encode("utf-8")) < 32:
 
 PORT = int(os.getenv("PORT", "3001"))
 HOST = os.getenv("HOST", "127.0.0.1")
-JWT_EXPIRES_IN = os.getenv("JWT_EXPIRES_IN", "15m")
+JWT_EXPIRES_IN = os.getenv("JWT_EXPIRES_IN", "8h")
 # Two-step sign-in. Keep this on for clinical data; set MFA_REQUIRED=0 only when
 # no authenticator is available. Users with MFA already enrolled still need a code
 # once this is turned back on.

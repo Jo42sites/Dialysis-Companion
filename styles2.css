@@ -1170,16 +1170,19 @@ details.accordion[open] summary { background: var(--teal-soft); }
 .emergency-checker-hint { margin: .35rem 0 .65rem; }
 /* Input and its button share one box, button at the right end */
 .emergency-checker-field {
-  display: flex; align-items: flex-end; gap: .5rem;
-  padding: .35rem; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff;
+  display: flex; align-items: flex-end; gap: .4rem;
+  padding: .25rem; border: 1px solid var(--line-strong); border-radius: 11px; background: #fff;
 }
 .emergency-checker-field:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13, 107, 97, .12); }
 .emergency-checker-form .emergency-checker-field textarea {
-  flex: 1 1 220px; width: auto; min-width: 0; min-height: 44px; height: 48px;
-  padding: .5rem .6rem; border: 0; border-radius: 8px; background: transparent; resize: none;
+  flex: 1 1 220px; width: auto; min-width: 0; min-height: 36px; height: 38px;
+  padding: .3rem .55rem; border: 0; border-radius: 8px; background: transparent;
+  font-size: .82rem; resize: none;
 }
 .emergency-checker-form .emergency-checker-field textarea:focus { outline: none; box-shadow: none; }
-.emergency-checker-field .emergency-checker-button { flex: 0 0 auto; }
+.emergency-checker-field .emergency-checker-button {
+  flex: 0 0 auto; min-height: 38px; padding: .4rem .8rem; font-size: .82rem;
+}
 @media (max-width: 560px) {
   .emergency-checker-field { flex-wrap: wrap; }
   .emergency-checker-field .emergency-checker-button { width: 100%; }

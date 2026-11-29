@@ -472,6 +472,51 @@ def require_editor(unit: dict[str, Any] = Depends(current_unit)) -> dict[str, An
     return unit
 
 
+def rate_key(request: Request, scope: str) -> tuple[str, str]:
+    """Bucket identifier for one caller: scope plus the real client address."""
+    client_ip = request.client.host if request.client else "unknown"
+    if config.TRUST_PROXY_HOPS:
+        forwarded_chain = [
+            item.strip()
+            for item in request.headers.get("x-forwarded-for", "").split(",")
+            if item.strip()
+        ]
+        if len(forwarded_chain) >= config.TRUST_PROXY_HOPS:
+            client_ip = forwarded_chain[-config.TRUST_PROXY_HOPS]
+    return (scope, client_ip)
+
+
+def rate_count(request: Request, scope: str, window: int) -> int:
+    """Failures counted so far in the current window. Never increments."""
+    key = rate_key(request, scope)
+    now = time.monotonic()
+    with rate_lock:
+        start, count = rate_windows.get(key, (now, 0))
+        return 0 if now - start >= window else count
+
+
+def note_rate_failure(request: Request, scope: str, window: int) -> None:
+    key = rate_key(request, scope)
+    now = time.monotonic()
+    with rate_lock:
+        start, count = rate_windows.get(key, (now, 0))
+        if now - start >= window:
+            start, count = now, 0
+        rate_windows[key] = (start, count + 1)
+        if len(rate_windows) > 5000:
+            rate_windows_copy = {
+                item: data for item, data in rate_windows.items() if now - data[0] < 3600
+            }
+            rate_windows.clear()
+            rate_windows.update(rate_windows_copy)
+
+
+def clear_rate_failures(request: Request, scope: str) -> None:
+    key = rate_key(request, scope)
+    with rate_lock:
+        rate_windows.pop(key, None)
+
+
 def fail_if_limited(request: Request, scope: str, limit: int, window: int, message: str):
     if not rate_limit(request, scope, limit, window):
         raise HTTPException(status_code=429, detail=message)
@@ -960,7 +1005,12 @@ async def login(
     request: Request,
     connection: sqlite3.Connection = Depends(get_database),
 ) -> dict[str, Any]:
-    fail_if_limited(request, "login", 5, 15 * 60, "Too many login attempts. Try again later.")
+    login_window = 15 * 60
+    if rate_count(request, "login", login_window) >= 5:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many failed sign-in attempts. Wait 15 minutes, then try again.",
+        )
     body = body_object(await read_json(request))
     slug = str(body.get("slug") or "").strip().lower()
     username = str(body.get("username") or "").strip().lower()
@@ -977,11 +1027,13 @@ async def login(
     password_hash = user["password_hash"] if user else dummy_password_hash.decode()
     password_valid = verify_password(password, password_hash)
     if not user or not password_valid:
+        note_rate_failure(request, "login", login_window)
         raise HTTPException(status_code=401, detail="Invalid unit, username, or password")
 
     secret = decrypt_record(user["unit_id"], user["totp_secret"])["secret"]
     unit = {"id": user["unit_id"], "name": user["unit_name"], "slug": user["slug"]}
     if not config.MFA_REQUIRED:
+        clear_rate_failures(request, "login")
         audit(connection, user["unit_id"], user["id"], "auth.login_no_mfa")
         return session_payload(user, unit)
     if not user["totp_enabled"]:
@@ -1006,6 +1058,7 @@ async def login(
             status_code=401,
             detail="Invalid unit, username, password, or verification code",
         )
+    clear_rate_failures(request, "login")
     audit(
         connection,
         user["unit_id"],

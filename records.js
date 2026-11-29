@@ -37,8 +37,11 @@
     user: null,
     localOnly: false,
     pendingSetupToken: null,
-    pendingAuth: null
+    pendingAuth: null,
+    restoring: false
   };
+
+  const FLASH_KEY = 'dc-records-flash';
 
   let formComplications = [];
   let formMedications = [];
@@ -332,21 +335,52 @@
     localStorage.setItem(VAULT_KEY, JSON.stringify(vault));
   }
 
+  function apiError(message, status) {
+    const error = new Error(message);
+    error.status = status;
+    return error;
+  }
+
   async function serverApi(path, options) {
     if (!SERVER_API) {
-      throw new Error('The records API is not configured. Ask the site administrator to deploy the API and set ADMIN_API_URL.');
+      throw apiError('The records server is not configured. Ask the administrator to set the API address.', 0);
     }
     const headers = { 'Content-Type': 'application/json' };
     if (state.unitToken) headers.Authorization = 'Bearer ' + state.unitToken;
-    const response = await fetch(SERVER_API + path, {
-      ...options,
-      headers,
-      credentials: 'omit'
-    });
+    let response;
+    try {
+      response = await fetch(SERVER_API + path, {
+        ...options,
+        headers,
+        credentials: 'omit'
+      });
+    } catch (err) {
+      throw apiError('Cannot reach the records server. Check the internet connection and try again.', 0);
+    }
     if (response.status === 204) return null;
     const body = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(body.error || 'Server request failed');
+    if (!response.ok) {
+      const raw = body.error || body.detail;
+      let message = typeof raw === 'string' && raw.trim() ? raw.trim() : '';
+      if (!message && Array.isArray(body.detail) && body.detail.length) {
+        message = String(body.detail[0].msg || '');
+      }
+      if (!message) message = 'The records server refused the request (' + response.status + ').';
+      if (response.status === 401 && state.unitToken && state.user && !state.restoring) {
+        sessionExpired();
+      }
+      throw apiError(message, response.status);
+    }
     return body;
+  }
+
+  function tokenIsFresh(token) {
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return Boolean(payload.exp) && payload.exp * 1000 > Date.now() + 30000;
+    } catch (err) {
+      return false;
+    }
   }
 
   async function persist() {
@@ -634,11 +668,47 @@
     state.unitToken = result.token;
     state.unit = result.unit;
     state.user = result.user;
-    const response = await serverApi('/api/units/records');
+    let response;
+    try {
+      response = await serverApi('/api/units/records');
+    } catch (err) {
+      state.unitToken = null;
+      state.unit = null;
+      state.user = null;
+      throw err;
+    }
     state.patients = (response.records || []).map((item) => normalizePatient(item.record));
+    try { localStorage.setItem(UNIT_TOKEN_KEY, result.token); } catch (err) { /* ignore */ }
     $('#unlockForm').reset();
     $('#setupForm').reset();
     showApp();
+  }
+
+  async function restoreSession() {
+    let token = null;
+    try { token = localStorage.getItem(UNIT_TOKEN_KEY); } catch (err) { token = null; }
+    if (!token || !SERVER_API || !tokenIsFresh(token)) {
+      try { localStorage.removeItem(UNIT_TOKEN_KEY); } catch (err) { /* ignore */ }
+      return false;
+    }
+    state.restoring = true;
+    state.unitToken = token;
+    try {
+      const me = await serverApi('/api/units/me');
+      const response = await serverApi('/api/units/records');
+      state.unit = me.unit;
+      state.user = me.user;
+      state.patients = (response.records || []).map((item) => normalizePatient(item.record));
+      state.restoring = false;
+      $('#unlockForm').reset();
+      showApp();
+      return true;
+    } catch (err) {
+      state.restoring = false;
+      state.unitToken = null;
+      try { localStorage.removeItem(UNIT_TOKEN_KEY); } catch (e) { /* ignore */ }
+      return false;
+    }
   }
 
   async function loadAdminSettings() {
@@ -768,6 +838,11 @@
     pendingRecoveryDone = null;
     $('#recoveryKeyDialog').close();
     if (done) done(false);
+  }
+
+  function sessionExpired() {
+    try { sessionStorage.setItem(FLASH_KEY, 'Your session expired. Sign in again.'); } catch (err) { /* ignore */ }
+    lockNow();
   }
 
   function lockNow() {
@@ -1927,6 +2002,15 @@
       setTimeout(() => $('#newPw').focus(), 80);
     }
 
+    let flash = '';
+    try { flash = sessionStorage.getItem(FLASH_KEY) || ''; sessionStorage.removeItem(FLASH_KEY); } catch (err) { flash = ''; }
+    if (flash) {
+      const target = $('#unlockError');
+      if (target) target.textContent = flash;
+    }
+
+    restoreSession();
+
     loadUnitLabel();
     $('#showLoginBtn').addEventListener('click', () => {
       $('#setupView').hidden = true;
@@ -2048,14 +2132,14 @@
       }
       if (!slug) { error.textContent = 'Enter your unit login code.'; $('#unitSlug').focus(); return; }
       if (!username) { error.textContent = 'Enter your username.'; $('#unitUsername').focus(); return; }
-      if (!pw) { error.textContent = 'Enter your password.'; return; }
+      if (!pw) { error.textContent = 'Enter your password.'; $('#pw').focus(); return; }
       const btn = $('#unlockBtn');
       btn.disabled = true;
       btn.textContent = 'Unlocking…';
       try {
         const result = await serverApi('/api/units/login', {
           method: 'POST',
-          body: JSON.stringify({ slug, username, password: pw })
+          body: JSON.stringify({ slug: slug.trim().toLowerCase(), username: username.trim().toLowerCase(), password: pw })
         });
         try {
           localStorage.setItem(UNIT_SLUG_KEY, result.unit.slug);
@@ -2064,8 +2148,14 @@
         if (result.mfaSetupRequired) showMfaSetup(result);
         else await activateUnit(result);
       } catch (err) {
-        error.textContent = 'Wrong password. Try again.';
-        $('#pw').select();
+        if (err.status === 401) {
+          error.textContent = 'Wrong unit login code, username, or password. Check the spelling and try again.';
+          $('#pw').select();
+        } else if (err.status === 429) {
+          error.textContent = err.message || 'Too many failed attempts. Wait 15 minutes, then try again.';
+        } else {
+          error.textContent = err.message || 'Could not sign in. Check the connection and try again.';
+        }
       } finally {
         btn.disabled = false;
         btn.textContent = 'Unlock records';
