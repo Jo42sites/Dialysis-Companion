@@ -32,7 +32,6 @@ logger = logging.getLogger("dialysis-companion")
 
 ISSUER = "dialysis-companion-admin"
 ALLOWED_ROLES = {"admin", "co-admin", "clinician", "viewer"}
-STAFF_ROLES = {"admin", "co-admin"}
 MAX_BODY_BYTES = 1024 * 1024
 UNIT_SLUG_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{2,49}$")
 USERNAME_PATTERN = re.compile(r"^[a-zA-Z0-9._-]{3,50}$")
@@ -473,10 +472,6 @@ def require_editor(unit: dict[str, Any] = Depends(current_unit)) -> dict[str, An
     return unit
 
 
-def require_staff_manager(unit: dict[str, Any] = Depends(current_unit)) -> dict[str, Any]:
-    if unit["role"] not in STAFF_ROLES:
-        raise HTTPException(status_code=403, detail="Insufficient permissions")
-    return unit
 
 
 def rate_key(request: Request, scope: str) -> tuple[str, str]:
@@ -1181,7 +1176,7 @@ async def update_password(
 
 @app.get("/api/units/users")
 def list_users(
-    unit: dict[str, Any] = Depends(require_staff_manager),
+    unit: dict[str, Any] = Depends(require_admin),
     connection: sqlite3.Connection = Depends(get_database),
 ) -> dict[str, Any]:
     users = connection.execute(
@@ -1197,7 +1192,7 @@ def list_users(
 @app.post("/api/units/users", status_code=201)
 async def add_user(
     request: Request,
-    unit: dict[str, Any] = Depends(require_staff_manager),
+    unit: dict[str, Any] = Depends(require_admin),
     connection: sqlite3.Connection = Depends(get_database),
 ) -> dict[str, Any]:
     body = body_object(await read_json(request))
@@ -1255,7 +1250,7 @@ async def add_user(
 @app.delete("/api/units/users/{user_id}", status_code=204)
 def deactivate_user(
     user_id: int,
-    unit: dict[str, Any] = Depends(require_staff_manager),
+    unit: dict[str, Any] = Depends(require_admin),
     connection: sqlite3.Connection = Depends(get_database),
 ) -> Response:
     if user_id == unit["userId"]:
@@ -1288,7 +1283,7 @@ def deactivate_user(
 @app.post("/api/units/users/{user_id}/reset-mfa")
 def reset_mfa(
     user_id: int,
-    unit: dict[str, Any] = Depends(require_staff_manager),
+    unit: dict[str, Any] = Depends(require_admin),
     connection: sqlite3.Connection = Depends(get_database),
 ) -> dict[str, Any]:
     target = connection.execute(
@@ -1323,7 +1318,7 @@ def reset_mfa(
 
 @app.get("/api/units/audit")
 def get_audit(
-    unit: dict[str, Any] = Depends(require_staff_manager),
+    unit: dict[str, Any] = Depends(require_admin),
     connection: sqlite3.Connection = Depends(get_database),
 ) -> dict[str, Any]:
     rows = connection.execute(

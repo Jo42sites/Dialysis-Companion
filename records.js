@@ -712,7 +712,7 @@
   }
 
   async function loadAdminSettings() {
-    if (!state.user || (state.user.role !== 'admin' && state.user.role !== 'co-admin')) return;
+    if (!state.user || state.user.role !== 'admin') return;
     const [users, auditLog] = await Promise.all([
       serverApi('/api/units/users'),
       serverApi('/api/units/audit')
@@ -754,9 +754,8 @@
     const auditSection = $('#auditList').closest('.set-block');
     const importSection = $('#legacyImportForm').closest('.set-block');
     const passwordSection = $('#accountPasswordForm').closest('.set-block');
-    const canManageStaff = state.user.role === 'admin' || state.user.role === 'co-admin';
-    if (staffSection) staffSection.hidden = state.localOnly || !canManageStaff;
-    if (auditSection) auditSection.hidden = state.localOnly || !canManageStaff;
+    if (staffSection) staffSection.hidden = state.localOnly || state.user.role !== 'admin';
+    if (auditSection) auditSection.hidden = state.localOnly || state.user.role !== 'admin';
     if (importSection) importSection.hidden = state.localOnly || state.user.role === 'viewer';
     if (passwordSection) passwordSection.hidden = state.localOnly;
     $('#localSettingsNote').hidden = !state.localOnly;

@@ -121,8 +121,7 @@ The unit administrator can give each staff member their own username and tempora
 password from **Settings → Staff accounts**. Each account has one of four roles:
 
 - **Clinician** — can view and edit patient records
-- **Co-admin** — can view and edit records, add staff, and see the access history
-  (but cannot create, reset, or deactivate an administrator)
+- **Co-admin** — can view and edit records; no access to staff accounts
 - **Viewer** — can look at records but cannot change them
 - **Admin** — full control, including other administrators
 
