@@ -95,6 +95,21 @@
     }
   };
 
+  function clearResult() {
+    result.hidden = true;
+    result.dataset.level = '';
+    levelTl.textContent = '';
+    levelEn.textContent = '';
+    adviceTl.textContent = '';
+    adviceEn.textContent = '';
+    callLink.hidden = true;
+  }
+
+  // An answer is only valid for the text it was given
+  input.addEventListener('input', () => {
+    if (!result.hidden) clearResult();
+  });
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const description = input.value.trim();
