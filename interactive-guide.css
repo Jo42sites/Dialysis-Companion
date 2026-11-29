@@ -72,7 +72,7 @@
 }
 .other-symptom-label { display: block; margin: .9rem 0 .3rem; font-size: .83rem; font-weight: 800; }
 .symptom-form textarea {
-  display: block; width: 100%; min-height: 84px; padding: .7rem .75rem;
+  display: block; width: 100%; min-height: 44px; height: 44px; padding: .5rem .7rem;
   border: 1px solid var(--line-strong); border-radius: 10px;
   background: #fff; color: var(--ink); font: inherit; resize: vertical;
 }
