@@ -6,7 +6,7 @@
   <meta name="description" content="Know which dialysis symptoms need urgent medical attention.">
   <meta name="theme-color" content="#0d6b61">
   <title>Emergencies and symptoms | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles2.css?v=20261204s">
+  <link rel="stylesheet" href="styles2.css?v=20261204t">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
@@ -135,8 +135,10 @@
           <h3 id="emergencyCheckerTitle"><span class="tl">Ilarawan ang emergency o sintomas</span><span class="en">Describe the emergency or symptom</span></h3>
           <form id="emergencyCheckerForm" class="emergency-checker-form">
             <label for="emergencyDescription"><span class="tl">Ano ang nangyayari?</span><span class="en">What is happening?</span></label>
-            <textarea id="emergencyDescription" name="emergencyDescription" maxlength="300" required aria-describedby="emergencyCheckerHint" placeholder="Hal. nahihilo ako / I feel dizzy"></textarea>
-            <button type="submit" class="emergency-checker-button"><span class="tl">Tingnan ang antas ng tulong</span><span class="en">Check urgency</span></button>
+            <div class="emergency-checker-field">
+              <textarea id="emergencyDescription" name="emergencyDescription" maxlength="300" required aria-describedby="emergencyCheckerHint" placeholder="Hal. nahihilo ako / I feel dizzy"></textarea>
+              <button type="submit" class="emergency-checker-button"><span class="tl">Tingnan ang antas ng tulong</span><span class="en">Check urgency</span></button>
+            </div>
           </form>
           <div id="emergencyCheckerResult" class="emergency-checker-result" role="status" aria-live="polite" hidden>
             <h4><span class="tl" id="emergencyCheckerLevelTl"></span><span class="en" id="emergencyCheckerLevelEn"></span></h4>
@@ -220,7 +222,7 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app2.js?v=20261204s"></script>
-  <script src="emergency-triage.js?v=20261204s"></script>
+  <script src="app2.js?v=20261204t"></script>
+  <script src="emergency-triage.js?v=20261204t"></script>
 </body>
 </html>
