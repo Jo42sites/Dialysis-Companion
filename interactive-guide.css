@@ -178,10 +178,6 @@
 .lab-range-choices { gap: .3rem; }
 .lab-range-choices label { padding: .3rem .45rem; font-size: .78rem; }
 .symptom-option { padding: .45rem .5rem; }
-@media (min-width: 1000px) {
-  .lab-result-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 /* Align the labs hero with the rest of the site and close the gaps */
 .health-guide-wrap { margin: .5rem auto 2rem; }
 .health-guide-hero { max-width: none; margin: 0 0 .7rem; text-align: left; }
@@ -199,9 +195,12 @@
   font-size: .74rem; line-height: 1.2; display: inline-flex;
   align-items: center; gap: .3rem; border-radius: 8px;
 }
-.lab-range-choices input { width: 14px; height: 14px; margin: 0; }
+.lab-range-choices input,
+.symptom-option input {
+  width: 14px; height: 14px; min-height: 0; padding: 0; margin: 0; flex: 0 0 auto;
+}
 @media (min-width: 900px) {
-  .lab-result-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lab-result-form { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* Match the other subpages: menu lives in the top-right button */
