@@ -2193,3 +2193,14 @@ html { scroll-behavior: auto; }
 
 /* Jump targets clear the sticky header */
 main section[id], main [id="faq"], #care-plan, #family { scroll-margin-top: 104px; }
+
+/* Dialysis card form: compact two-column layout */
+#carePlanForm .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .6rem; }
+#carePlanForm .field.full { grid-column: 1 / -1; }
+#carePlanForm .field { margin: 0; }
+#carePlanForm label { font-size: .76rem; margin-bottom: .15rem; display: block; }
+#carePlanForm input, #carePlanForm textarea { padding: .38rem .5rem; font-size: .82rem; }
+#carePlanForm textarea { min-height: 46px; height: 46px; }
+#carePlanForm .form-actions { margin-top: .6rem; gap: .35rem; }
+#carePlanForm .hint { margin-top: .35rem; font-size: .72rem; }
+@media (max-width: 620px) { #carePlanForm .form-grid { grid-template-columns: 1fr; } }
