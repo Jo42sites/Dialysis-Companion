@@ -6,7 +6,7 @@
   <meta name="description" content="Know which dialysis symptoms need urgent medical attention.">
   <meta name="theme-color" content="#0d6b61">
   <title>Emergencies and symptoms | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles2.css?v=20261203t">
+  <link rel="stylesheet" href="styles2.css?v=20261203u">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
@@ -131,7 +131,22 @@
           </div>
         </div>
 
-        <div class="traffic-grid">
+                <section class="emergency-checker" aria-labelledby="emergencyCheckerTitle">
+          <h3 id="emergencyCheckerTitle"><span class="tl">Ilarawan ang emergency o sintomas</span><span class="en">Describe the emergency or symptom</span></h3>
+          <form id="emergencyCheckerForm" class="emergency-checker-form">
+            <label for="emergencyDescription"><span class="tl">Ano ang nangyayari?</span><span class="en">What is happening?</span></label>
+            <textarea id="emergencyDescription" name="emergencyDescription" maxlength="300" required aria-describedby="emergencyCheckerHint" placeholder="Hal. nahihilo ako / I feel dizzy"></textarea>
+            <button type="submit" class="emergency-checker-button"><span class="tl">Tingnan ang antas ng tulong</span><span class="en">Check urgency</span></button>
+          </form>
+          <div id="emergencyCheckerResult" class="emergency-checker-result" role="status" aria-live="polite" hidden>
+            <h4><span class="tl" id="emergencyCheckerLevelTl"></span><span class="en" id="emergencyCheckerLevelEn"></span></h4>
+            <p><span class="tl" id="emergencyCheckerAdviceTl"></span><span class="en" id="emergencyCheckerAdviceEn"></span></p>
+            <a id="emergencyCheckerCall" href="tel:911" hidden><span class="tl">Tumawag sa 911</span><span class="en">Call 911</span></a>
+          </div>
+          <p class="emergency-checker-disclaimer"><span class="tl">Awtomatikong pagtukoy lamang ito, hindi diagnosis. Maaaring hindi makilala ang lahat ng salita. Kung hindi sigurado, lumalala, o hindi pangkaraniwan ang sintomas, makipag-ugnayan agad sa healthcare worker; kung matindi o may panganib sa buhay, tumawag sa 911.</span><span class="en">This is automated keyword guidance, not a diagnosis. It may not recognize every word. If unsure, worsening, or unusual, contact a healthcare worker promptly; for severe or life-threatening symptoms, call 911.</span></p>
+        </section>
+
+          <div class="traffic-grid">
           <div class="traffic-card red">
             <h3><span class="traffic-dot"></span><span class="tl">Pula: 911 / ER ngayon</span><span class="en">Red: 911 / ER now</span></h3>
             <ul>
@@ -162,21 +177,6 @@
             <p class="table-note"><span class="tl">Kung lumala o may bagong sintomas, huwag hintayin ang check-up.</span><span class="en">If it worsens or a new symptom appears, do not wait for the check-up.</span></p>
           </div>
         </div>
-
-        <section class="emergency-checker" aria-labelledby="emergencyCheckerTitle">
-          <h3 id="emergencyCheckerTitle"><span class="tl">Ilarawan ang emergency o sintomas</span><span class="en">Describe the emergency or symptom</span></h3>
-          <form id="emergencyCheckerForm" class="emergency-checker-form">
-            <label for="emergencyDescription"><span class="tl">Ano ang nangyayari?</span><span class="en">What is happening?</span></label>
-            <textarea id="emergencyDescription" name="emergencyDescription" maxlength="300" required aria-describedby="emergencyCheckerHint" placeholder="Hal. nahihilo ako / I feel dizzy"></textarea>
-            <button type="submit" class="emergency-checker-button"><span class="tl">Tingnan ang antas ng tulong</span><span class="en">Check urgency</span></button>
-          </form>
-          <div id="emergencyCheckerResult" class="emergency-checker-result" role="status" aria-live="polite" hidden>
-            <h4><span class="tl" id="emergencyCheckerLevelTl"></span><span class="en" id="emergencyCheckerLevelEn"></span></h4>
-            <p><span class="tl" id="emergencyCheckerAdviceTl"></span><span class="en" id="emergencyCheckerAdviceEn"></span></p>
-            <a id="emergencyCheckerCall" href="tel:911" hidden><span class="tl">Tumawag sa 911</span><span class="en">Call 911</span></a>
-          </div>
-          <p class="emergency-checker-disclaimer"><span class="tl">Awtomatikong pagtukoy lamang ito, hindi diagnosis. Maaaring hindi makilala ang lahat ng salita. Kung hindi sigurado, lumalala, o hindi pangkaraniwan ang sintomas, makipag-ugnayan agad sa healthcare worker; kung matindi o may panganib sa buhay, tumawag sa 911.</span><span class="en">This is automated keyword guidance, not a diagnosis. It may not recognize every word. If unsure, worsening, or unusual, contact a healthcare worker promptly; for severe or life-threatening symptoms, call 911.</span></p>
-        </section>
       </div>
     </section>
   </main>
@@ -220,7 +220,7 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app2.js?v=20261203t"></script>
-  <script src="emergency-triage.js?v=20261203t"></script>
+  <script src="app2.js?v=20261203u"></script>
+  <script src="emergency-triage.js?v=20261203u"></script>
 </body>
 </html>
