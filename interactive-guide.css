@@ -15,7 +15,7 @@
   font-weight: 800; cursor: pointer;
 }
 .guide-language-switch button[aria-pressed="true"] { background: var(--teal); color: white; }
-.health-guide-wrap { width: min(1120px, calc(100% - 40px)); margin: 2rem auto 4rem; }
+.health-guide-wrap { width: min(1180px, calc(100% - 40px)); margin: 2rem auto 4rem; }
 .health-guide-hero { max-width: 820px; margin: 0 auto 1.6rem; text-align: center; }
 .health-guide-hero h1 {
   margin: 0 auto .8rem; font-family: var(--serif);
@@ -35,7 +35,7 @@
   padding: .45rem .8rem; border-radius: 999px; background: var(--red);
   color: white; font-weight: 900; text-decoration: none;
 }
-.health-guide-grid { display: grid; grid-template-columns: minmax(0, 860px); justify-content: center; gap: 1rem; align-items: start; }
+.health-guide-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
 .symptom-guide-card { width: 100%; }
 .health-tool-card {
   min-width: 0; padding: clamp(1.1rem, 3vw, 1.65rem);
