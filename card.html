@@ -6,13 +6,27 @@
   <meta name="description" content="Tools for dialysis caregivers, your personal dialysis card, and common questions.">
   <meta name="theme-color" content="#0d6b61">
   <title>Aking dialysis card | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles2.css?v=20261204m">
+  <link rel="stylesheet" href="styles2.css?v=20261204n">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
   .main-nav a[href="records.html"] { font-weight: 800; }
   .v2-card strong { font-weight: 500; }
   .v2-card[href="records.html"] strong { font-weight: 800; }
+</style>
+<style>
+  /* the whole card form fits one screen */
+  #carePlanForm .tool-head { margin-bottom: .5rem; }
+  #carePlanForm .form-grid { gap: .35rem .6rem; }
+  #carePlanForm .field { margin-bottom: .35rem; }
+  @media (min-width: 900px) {
+    #carePlanForm .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    #carePlanForm input, #carePlanForm select { min-height: 38px; height: 38px; padding: .35rem .6rem; }
+    #carePlanForm textarea { min-height: 52px; height: 52px; padding: .4rem .6rem; }
+  }
+  #carePlanForm .form-actions { margin-top: .5rem; }
 </style>
 </head>
 <body>
@@ -109,14 +123,6 @@
     </div>
   </header>
   <main id="main" class="v2-doc">
-  <nav class="section-nav" aria-label="Mga seksyon / Sections">
-    <div class="wrap section-nav-inner">
-      <span class="section-nav-label"><span class="tl">Mga pahina</span><span class="en">Pages</span></span>
-      <a href="support.html"><span class="tl">Pamilya at care team</span><span class="en">Family &amp; care team</span></a>
-      <a href="card.html" class="active" aria-current="page"><span class="tl">Aking dialysis card</span><span class="en">My dialysis card</span></a>
-    </div>
-  </nav>
-
     <section class="section tint" id="care-plan">
       <div class="wrap">
         <div class="section-head">
@@ -201,6 +207,6 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app2.js?v=20261204m"></script>
+  <script src="app2.js?v=20261204n"></script>
 </body>
 </html>
