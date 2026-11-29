@@ -2241,3 +2241,8 @@ main section[id], main [id="faq"], #care-plan, #family { scroll-margin-top: 104p
 .lab-result-tool { padding: .6rem .7rem; margin-bottom: .6rem; }
 .symptom-form textarea, #customSymptom { height: 44px; min-height: 44px; margin-bottom: .35rem; }
 .health-tool-card .account-button { margin-top: .4rem; }
+
+/* Emergency checker: force full width regardless of wrapper rules */
+.emergency-checker, .emergency-checker form, .emergency-checker .wrap {
+  width: 100% !important; max-width: none !important; margin-inline: 0 !important;
+}
