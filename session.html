@@ -6,7 +6,7 @@
   <meta name="description" content="Learn about dialysis, dialysis-day routines, and access care.">
   <meta name="theme-color" content="#0d6b61">
   <title>Rutina para sa Session | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles2.css?v=20261203z">
+  <link rel="stylesheet" href="styles2.css?v=20261204a">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
@@ -130,8 +130,8 @@
   <nav class="section-nav" id="pages" aria-label="Mga seksyon / Sections">
     <div class="wrap section-nav-inner">
       <span class="section-nav-label"><span class="tl">Mga pahina</span><span class="en">Pages</span></span>
-      <a href="#panel-access" class="tab-link active" data-panel="panel-access"><span class="tl">Pag-aalaga ng access</span><span class="en">Access care</span></a>
-      <a href="#panel-session" class="tab-link" data-panel="panel-session"><span class="tl">Rutina para sa Session</span><span class="en">Session routine</span></a>
+      <a href="#panel-access" class="tab-link active" data-panel="panel-access" style="background:#0d6b61;border-color:#0d6b61;color:#fff"><span class="tl">Pag-aalaga ng access</span><span class="en">Access care</span></a>
+      <a href="#panel-session" class="tab-link" data-panel="panel-session" style="background:#fff;border-color:#c9c1ae;color:#17312e"><span class="tl">Rutina para sa Session</span><span class="en">Session routine</span></a>
     </div>
   </nav>
 
@@ -301,7 +301,7 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app2.js?v=20261203z"></script>
+  <script src="app2.js?v=20261204a"></script>
 <script>
   /* Always land on the page tabs instead of a remembered scroll position */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -315,7 +315,7 @@
     var links = document.querySelectorAll('.tab-link');
     function show(id) {
       document.querySelectorAll('.page-panel').forEach(function (p) { p.hidden = p.id !== id; });
-      links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-panel') === id); });
+      links.forEach(function (l) { var on = l.getAttribute('data-panel') === id; l.classList.toggle('active', on); l.style.background = on ? '#0d6b61' : '#fff'; l.style.borderColor = on ? '#0d6b61' : '#c9c1ae'; l.style.color = on ? '#fff' : '#17312e'; });
       var nav = document.getElementById('pages'); if (nav) nav.scrollIntoView({block:'start'});
     }
     links.forEach(function (l) {
