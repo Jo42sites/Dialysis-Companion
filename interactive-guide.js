@@ -508,6 +508,26 @@
     symptomResult.hidden = false;
   }
 
+  function refreshSymptomResultAfterEdit() {
+    if (symptomResult.hidden) return;
+    latestSymptoms = Array.from(
+      document.querySelectorAll('input[name="symptom"]:checked'),
+      (input) => input.value
+    );
+    latestOtherSymptom = $('#otherSymptom').value.trim();
+    if (!latestSymptoms.length && !latestOtherSymptom) {
+      symptomResult.hidden = true;
+      $('#symptomDetails').replaceChildren();
+      return;
+    }
+    renderSymptomResult();
+  }
+
+  $('#symptomForm').addEventListener('change', (event) => {
+    if (event.target.name === 'symptom') refreshSymptomResultAfterEdit();
+  });
+  $('#otherSymptom').addEventListener('input', refreshSymptomResultAfterEdit);
+
   $('#symptomForm').addEventListener('submit', (event) => {
     event.preventDefault();
     latestSymptoms = Array.from(
