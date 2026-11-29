@@ -2204,3 +2204,14 @@ main section[id], main [id="faq"], #care-plan, #family { scroll-margin-top: 104p
 #carePlanForm .form-actions { margin-top: .6rem; gap: .35rem; }
 #carePlanForm .hint { margin-top: .35rem; font-size: .72rem; }
 @media (max-width: 620px) { #carePlanForm .form-grid { grid-template-columns: 1fr; } }
+
+/* Home: tighter hero, calmer titles (only HD records bold) */
+.v2-hero { padding: .8rem 0 .6rem; }
+.v2-title { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+.v2-note { margin-top: .5rem; padding: .45rem .8rem; font-size: .74rem; }
+#topics { padding-top: .3rem; }
+.v2-card strong { font-weight: 500; }
+.v2-card[href="records.html"] strong { font-weight: 800; }
+.main-nav a { font-weight: 500; }
+.main-nav a[href="records.html"] { font-weight: 800; }
+@media (min-width: 901px) { .v2-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
