@@ -7,8 +7,8 @@
 <meta name="description" content="Unit-based hemodialysis patient record manager with encrypted server-side storage.">
 <meta name="admin-api" content="">
 <title>HD Patient Records | Dialysis Companion</title>
-<link rel="stylesheet" href="styles2.css?v=20261204v">
-<link rel="stylesheet" href="records.css?v=20261204v">
+<link rel="stylesheet" href="styles2.css?v=20261204w">
+<link rel="stylesheet" href="records.css?v=20261204w">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
@@ -91,11 +91,11 @@
       <form id="unlockForm" novalidate>
         <div class="field" id="unitSlugField">
           <label for="unitSlug">Unit login code</label>
-          <input id="unitSlug" autocomplete="username" required>
+          <input id="unitSlug" autocomplete="off" autocapitalize="none" spellcheck="false" required>
         </div>
         <div class="field" id="unitUsernameField">
           <label for="unitUsername">Username</label>
-          <input id="unitUsername" autocomplete="username" required>
+          <input id="unitUsername" autocomplete="username" autocapitalize="none" spellcheck="false" required>
         </div>
         <div class="field">
           <label for="pw">Password</label>
@@ -1153,6 +1153,6 @@
 <div id="printRecord" aria-hidden="true"></div>
 <div class="toast" id="recToast" role="status" aria-live="polite"></div>
 
-<script src="records.js?v=20261204v"></script>
+<script src="records.js?v=20261204w"></script>
 </body>
 </html>
