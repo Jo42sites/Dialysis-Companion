@@ -6,7 +6,7 @@
   <meta name="description" content="Learn about dialysis, dialysis-day routines, and access care.">
   <meta name="theme-color" content="#0d6b61">
   <title>Rutina para sa Session | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles2.css?v=20261203w">
+  <link rel="stylesheet" href="styles2.css?v=20261203x">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
@@ -121,13 +121,14 @@
     </section>
   <nav class="section-nav" id="pages" aria-label="Mga seksyon / Sections">
     <div class="wrap section-nav-inner">
-      <span class="section-nav-label"><span class="tl">Mga pahina</span><span class="en">Pages</span></span><a href="access.html#pages"><span class="tl">Pag-aalaga ng access</span><span class="en">Access care</span></a>
-      
-      
-      <a href="session.html#pages" class="active" aria-current="page"><span class="tl">Rutina para sa Session</span><span class="en">Session routine</span></a>
+      <span class="section-nav-label"><span class="tl">Mga pahina</span><span class="en">Pages</span></span>
+      <a href="#panel-access" class="tab-link active" data-panel="panel-access"><span class="tl">Pag-aalaga ng access</span><span class="en">Access care</span></a>
+      <a href="#panel-session" class="tab-link" data-panel="panel-session"><span class="tl">Rutina para sa Session</span><span class="en">Session routine</span></a>
     </div>
   </nav>
 
+
+    <div id="panel-session" class="tab-panel" hidden>
     <section class="section tint" id="dialysis-day">
       <div class="wrap">
         <div class="steps-grid">
@@ -166,6 +167,90 @@
         </div>
       </div>
     </section>
+    </div>
+
+    <div id="panel-access" class="tab-panel">
+    <section class="section" id="access">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2><span class="tl">Pag-aalaga ng access</span><span class="en">Caring for your access</span></h2>
+          </div>
+        </div>
+
+
+        <div data-tabs>
+          <p class="access-intro"><span class="tl">Piliin kung anong uri ng access ang sa iyo.</span><span class="en">Choose your type of access.</span></p>
+          <div class="tabs" role="tablist" aria-label="Uri ng access / Types of access">
+            <button class="tab" type="button" role="tab" id="tab-fistula" aria-controls="panel-fistula" aria-selected="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:.4rem;vertical-align:-2px"><use href="#i-heart"/></svg>Fistula at graft</button>
+            <button class="tab" type="button" role="tab" id="tab-catheter" aria-controls="panel-catheter" aria-selected="false" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:.4rem;vertical-align:-2px"><use href="#i-shield"/></svg>Catheter</button>
+            <button class="tab" type="button" role="tab" id="tab-pd" aria-controls="panel-pd" aria-selected="false" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:.4rem;vertical-align:-2px"><use href="#i-drop"/></svg>PD catheter</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-fistula" aria-labelledby="tab-fistula">
+            <div class="grid grid-2">
+              <div class="card">
+                <h3><span class="tl">Huwag gawin sa access arm</span><span class="en">Do not do these on the access arm</span></h3>
+                <ul class="compact-list">
+                  <li><span class="tl">BP cuff, IV, blood extraction, o injection.</span><span class="en">BP cuff, IV, blood draw, or injection.</span></li>
+                  <li><span class="tl">Mabigat na buhat, tight na relo, o pulseras.</span><span class="en">Heavy lifting, tight watches, or bracelets.</span></li>
+                  <li><span class="tl">Pag tulog nang nakadagan ang braso.</span><span class="en">Sleeping on the access arm.</span></li>
+                </ul>
+                <p class="table-note"><span class="tl">Ipaalam sa lahat ng health worker na may fistula ka bago sila mag-BP o mag-inject.</span><span class="en">Tell every health worker about your fistula before they take BP or give an injection.</span></p>
+              </div>
+              <div class="card">
+                <h3><span class="tl">Kapag may problema</span><span class="en">If something is wrong</span></h3>
+                <ul class="compact-list">
+                  <li><span class="tl"><strong>Pagdurugo:</strong> idiin nang 10–15 minuto, iangat ang braso, tumawag sa unit.</span><span class="en"><strong>Bleeding:</strong> apply pressure for 10–15 minutes, raise the arm, call the unit.</span></li>
+                  <li><span class="tl"><strong>Nawawalang thrill/bruit, malamig at masakit na braso:</strong> ER agad.</span><span class="en"><strong>Missing thrill/bruit, cold and painful arm:</strong> go to the ER now.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-catheter" aria-labelledby="tab-catheter" hidden>
+            <div class="grid grid-2">
+              <div class="card">
+                <h3><span class="tl">Pang-araw-araw na alaga</span><span class="en">Everyday care</span></h3>
+                <ul class="compact-list">
+                  <li><span class="tl">Panatilihing tuyo at malinis ang dressing; huwag buksan o hilahin.</span><span class="en">Keep the dressing dry and clean; do not open or pull it.</span></li>
+                  <li><span class="tl">I-secure ang tubing at tingnan ang exit site araw-araw.</span><span class="en">Secure the tubing and check the exit site daily.</span></li>
+                  <li><span class="tl">Huwag lumangoy o magbabad nang walang pahintulot.</span><span class="en">Do not swim or soak without permission.</span></li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3><span class="tl">Kapag may lagnat o aksidente</span><span class="en">If there is fever or an accident</span></h3>
+                <ul class="compact-list">
+                  <li><span class="tl">Lagnat o panginginig na may catheter: tumawag agad sa unit o ER.</span><span class="en">Fever or chills with a catheter: call the unit or ER right away.</span></li>
+                  <li><span class="tl">Kung mabunot: idiinan ng malinis na gauze, tumawag, at huwag ibalik.</span><span class="en">If it comes out: apply clean gauze pressure, call, and do not push it back.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-pd" aria-labelledby="tab-pd" hidden>
+            <div class="grid grid-2">
+              <div class="card">
+                <h3><span class="tl">Ligtas na PD exchange</span><span class="en">Safe PD exchange</span></h3>
+                <ul class="compact-list">
+                  <li><span class="tl">Maghugas ng kamay at magsuot ng mask; linisin ang lugar.</span><span class="en">Wash hands, wear a mask, and clean the area.</span></li>
+                  <li><span class="tl">Check ang bag: expiration, butas, kalinawan, at tamang fluid.</span><span class="en">Check the bag: expiration, leaks, clarity, and correct fluid.</span></li>
+                  <li><span class="tl">Huwag hawakan ang dulo ng tubing; panatilihing closed ang system.</span><span class="en">Do not touch the tubing ends; keep the system closed.</span></li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3><span class="tl">Senyales ng peritonitis</span><span class="en">Signs of peritonitis</span></h3>
+                <ul class="compact-list">
+                  <li><span class="tl">Malabong drain fluid · sakit ng tiyan · lagnat · pagsusuka</span><span class="en">Cloudy drain fluid · abdominal pain · fever · vomiting</span></li>
+                </ul>
+                <p class="hint"><span class="tl">Tumawag agad sa PD unit at itago ang unang malabong bag. Huwag magdagdag ng antibiotic nang walang utos.</span><span class="en">Call the PD unit immediately and keep the first cloudy bag. Do not add antibiotics without instruction.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
 
   </main>
 
@@ -208,7 +293,7 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app2.js?v=20261203w"></script>
+  <script src="app2.js?v=20261203x"></script>
 <script>
   /* Always land on the page tabs instead of a remembered scroll position */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -216,6 +301,21 @@
     var nav = document.getElementById('pages');
     if (nav) nav.scrollIntoView({ block: 'start' });
   });
+</script>
+<script>
+  (function () {
+    var links = document.querySelectorAll('.tab-link');
+    function show(id) {
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.hidden = p.id !== id; });
+      links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-panel') === id); });
+      var nav = document.getElementById('pages'); if (nav) nav.scrollIntoView({block:'start'});
+    }
+    links.forEach(function (l) {
+      l.addEventListener('click', function (e) { e.preventDefault(); show(l.getAttribute('data-panel')); });
+    });
+    var h = location.hash.replace('#', '');
+    if (h === 'panel-session' || h === 'panel-access') show(h);
+  })();
 </script>
 </body>
 </html>
