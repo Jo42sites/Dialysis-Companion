@@ -2231,3 +2231,13 @@ main section[id], main [id="faq"], #care-plan, #family { scroll-margin-top: 104p
 .home-def .modality .icon-badge svg { width: 16px; height: 16px; }
 .home-def .modality h3 { margin: 0; font-size: .86rem; }
 .home-def .modality p { margin: .1rem 0 0; font-size: .74rem; line-height: 1.35; }
+
+/* Emergency checker uses the full width */
+.emergency-checker { width: 100%; max-width: none; margin-inline: 0; }
+
+/* Labs page: tighter blocks and search box */
+.health-guide-wrap { margin-top: .4rem; }
+.health-tool-card { padding: .85rem .95rem; }
+.lab-result-tool { padding: .6rem .7rem; margin-bottom: .6rem; }
+.symptom-form textarea, #customSymptom { height: 44px; min-height: 44px; margin-bottom: .35rem; }
+.health-tool-card .account-button { margin-top: .4rem; }
