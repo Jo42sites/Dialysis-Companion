@@ -2190,3 +2190,6 @@ html { scroll-behavior: auto; }
 .stat-grid.three .big { color: var(--teal-dark); letter-spacing: -.02em; }
 .pkg { background: #fff; border-radius: 12px; }
 .pkg strong { font-size: .88rem; }
+
+/* Jump targets clear the sticky header */
+main section[id], main [id="faq"], #care-plan, #family { scroll-margin-top: 104px; }
