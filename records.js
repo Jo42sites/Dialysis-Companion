@@ -2083,9 +2083,19 @@
           localStorage.setItem(UNIT_KEY, result.unit.name);
         } catch (err) { /* ignore */ }
         $('#setupForm').reset();
-        showMfaSetup(result);
+        if (result.mfaSetupRequired) showMfaSetup(result);
+        else await activateUnit(result);
       } catch (err) {
-        error.textContent = err.message || 'Could not create the unit account.';
+        if (err.status === 409) {
+          error.textContent = err.message;
+          const code = slug.toLowerCase();
+          $('#unitSlug').value = code;
+          $('#showLoginBtn').click();
+          const loginError = $('#unlockError');
+          if (loginError) loginError.textContent = 'That code is already registered. Sign in with your username and password.';
+        } else {
+          error.textContent = err.message || 'Could not create the unit account.';
+        }
       } finally {
         btn.disabled = false;
         btn.textContent = localMode ? 'Create local record book' : 'Create unit account';

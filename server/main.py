@@ -989,9 +989,16 @@ async def register_unit(
             ).fetchone()
             audit(connection, unit_id, user["id"], "unit.register")
     except sqlite3.IntegrityError as error:
-        if "UNIQUE" in str(error).upper():
+        message = str(error).upper()
+        if "UNIQUE" in message and "UNITS.SLUG" in message:
             raise HTTPException(
-                status_code=409, detail="That unit login code is already in use"
+                status_code=409,
+                detail="That unit login code is already registered. Sign in with it, or choose a different code.",
+            ) from None
+        if "UNIQUE" in message:
+            raise HTTPException(
+                status_code=409,
+                detail="That username is already taken. Choose a different username.",
             ) from None
         raise
 
