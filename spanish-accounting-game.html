@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3e9">
+<meta name="description" content="Juego de preguntas para poner a prueba tus conocimientos de contabilidad española: PGC, asientos, IVA, amortizaciones y análisis financiero.">
+<title>CUADRA — Juego de contabilidad española</title>
+<style>
+  :root {
+    --paper: #f7f3e9;
+    --paper-deep: #efe7d7;
+    --surface: #fffdf8;
+    --surface-2: #fbf7ee;
+    --ink: #15221e;
+    --ink-soft: #35443e;
+    --muted: #5f6c65;
+    --line: #ded5c4;
+    --line-strong: #c9bda7;
+    --green: #0c3b32;
+    --green-2: #125546;
+    --green-3: #1b6b57;
+    --red: #bd1f35;
+    --red-deep: #8d1427;
+    --gold: #9c6208;
+    --gold-soft: #f4e2b6;
+    --blue: #265d8a;
+    --shadow: 0 24px 70px rgba(21, 34, 30, .13);
+    --shadow-sm: 0 8px 24px rgba(21, 34, 30, .08);
+    --radius: 26px;
+    --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --font-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background:
+      radial-gradient(circle at 8% 0%, rgba(200, 138, 26, .13), transparent 32rem),
+      radial-gradient(circle at 94% 12%, rgba(12, 59, 50, .08), transparent 30rem),
+      repeating-linear-gradient(0deg, transparent 0 39px, rgba(12, 59, 50, .028) 39px 40px),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button, input { font: inherit; }
+
+  button { color: inherit; }
+
+  [hidden] { display: none !important; }
+
+  ::selection { background: var(--gold-soft); color: var(--ink); }
+
+  :focus-visible {
+    outline: 3px solid rgba(200, 138, 26, .65);
+    outline-offset: 3px;
+  }
+
+  kbd {
+    display: inline-grid;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  .topbar {
+    display: flex;
+    width: min(1180px, calc(100% - 48px));
+    min-height: 92px;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    position: relative;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--green);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(12, 59, 50, .22);
+  }
+
+  .brand-mark::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red) 0 33%, var(--gold) 33% 66%, #fff 66%);
+    content: "";
+    opacity: .92;
+  }
+
+  .brand-mark-t {
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1;
+    transform: translateY(-1px);
+  }
+
+  .brand-name {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: .16em;
+    line-height: 1;
+  }
+
+  .brand-name span { color: var(--red); }
+
+  .brand-sub {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 253, 248, .68);
+    color: var(--ink-soft);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, transform .2s;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--line-strong);
+    background: var(--surface);
+    transform: translateY(-1px);
+  }
+
+  .icon-btn.is-muted { color: var(--muted); }
+  .icon-btn.is-muted .sound-icon { opacity: .35; }
+
+  .sound-icon {
+    font-family: var(--font-display);
+    font-size: 19px;
+    line-height: .8;
+  }
+
+  .app {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .screen { animation: viewIn .42s cubic-bezier(.2, .7, .2, 1) both; }
+
+  .start-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(370px, .9fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+    padding: clamp(26px, 4vw, 56px) 0 64px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    color: var(--green-2);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow-line {
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    max-width: 760px;
+    margin: 0 0 24px;
+    font-family: var(--font-display);
+    font-size: clamp(52px, 7.5vw, 92px);
+    font-weight: 600;
+    letter-spacing: -.055em;
+    line-height: .92;
+  }
+
+  .hero h1 em {
+    color: var(--red);
+    font-style: italic;
+  }
+
+  .hero-copy {
+    max-width: 640px;
+    margin: 0 0 30px;
+    color: var(--ink-soft);
+    font-size: clamp(16px, 1.6vw, 19px);
+    line-height: 1.65;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 570px;
+    margin: 0 0 42px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-meta > div {
+    padding: 0 24px;
+    border-left: 1px solid var(--line);
+  }
+
+  .hero-meta > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hero-meta strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    letter-spacing: -.04em;
+    line-height: 1;
+  }
+
+  .hero-meta span {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .ledger-preview {
+    position: relative;
+    width: min(100%, 520px);
+    padding: 20px 22px 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fffdf7;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-1.1deg);
+  }
+
+  .ledger-preview::before {
+    position: absolute;
+    inset: 8px;
+    border: 1px dashed rgba(12, 59, 50, .13);
+    border-radius: 10px;
+    content: "";
+    pointer-events: none;
+  }
+
+  .ledger-top {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    padding: 9px 0;
+    border-bottom: 1px dotted rgba(12, 59, 50, .12);
+    color: var(--ink-soft);
+    font-size: 12px;
+  }
+
+  .ledger-row span:last-child {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .ledger-row.credit {
+    padding-left: 26px;
+    color: var(--green-2);
+  }
+
+  .ledger-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-right: 82px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: .2em;
+  }
+
+  .stamp {
+    position: absolute;
+    right: 17px;
+    bottom: 13px;
+    padding: 4px 7px;
+    border: 2px solid var(--red);
+    border-radius: 3px;
+    color: var(--red);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .18em;
+    opacity: .82;
+    transform: rotate(-7deg);
+  }
+
+  .play-panel {
+    position: sticky;
+    top: 26px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: rgba(255, 253, 248, .9);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+  }
+
+  .panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .panel-kicker {
+    color: var(--ink-soft);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #eaf3ee;
+    color: var(--green-2);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .live-pill::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #1d8a63;
+    box-shadow: 0 0 0 3px rgba(29, 138, 99, .15);
+    content: "";
+  }
+
+  .modes { display: grid; gap: 9px; }
+
+  .mode-option {
+    position: relative;
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, box-shadow .2s, transform .2s;
+  }
+
+  .mode-option:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-1px);
+  }
+
+  .mode-option.is-selected {
+    border-color: var(--green-2);
+    background: #edf4f0;
+    box-shadow: inset 0 0 0 1px var(--green-2);
+  }
+
+  .mode-radio {
+    display: grid;
+    width: 16px;
+    height: 16px;
+    place-items: center;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+    background: #fff;
+    transition: border-color .2s, background .2s;
+  }
+
+  .mode-option.is-selected .mode-radio {
+    border-color: var(--green);
+    background: var(--green);
+  }
+
+  .mode-option.is-selected .mode-radio::after {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+  }
+
+  .mode-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+
+  .mode-desc {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .mode-mult {
+    padding: 3px 6px;
+    border-radius: 6px;
+    background: #e3eee9;
+    color: var(--green-2);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .best-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 2px 14px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .best-line strong {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: -.02em;
+  }
+
+  .start-btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 17px 18px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--green);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(12, 59, 50, .2);
+    transition: background .2s, box-shadow .2s, transform .2s;
+  }
+
+  .start-btn:hover {
+    background: var(--green-2);
+    box-shadow: 0 14px 30px rgba(12, 59, 50, .24);
+    transform: translateY(-2px);
+  }
+
+  .start-arrow {
+    font-size: 19px;
+    line-height: 1;
+    transition: transform .2s;
+  }
+
+  .start-btn:hover .start-arrow { transform: translateX(4px); }
+
+  .panel-note {
+    margin: 14px 2px 0;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  #gameView {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 12px 0 70px;
+  }
+
+  .game-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .game-top-left,
+  .game-top-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .back-btn {
+    padding: 7px 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    cursor: pointer;
+  }
+
+  .back-btn:hover { color: var(--ink); }
+
+  .mode-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #e7ede9;
+    color: var(--green-2);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .streak-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #f2ece0;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    transition: background .2s, color .2s, transform .2s;
+  }
+
+  .streak-chip strong {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: -.02em;
+  }
+
+  .streak-chip.is-hot {
+    background: #fbe9ec;
+    color: var(--red);
+    transform: scale(1.02);
+  }
+
+  .streak-chip.is-hot strong { color: var(--red); }
+
+  .streak-flame {
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .hud { margin-bottom: 18px; }
+
+  .hud-meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 9px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .hud-meta strong {
+    margin-left: 5px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: -.02em;
+  }
+
+  .score-value.is-bumping { animation: scoreBump .36s ease; }
+
+  .progress-track {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e8e0d1;
+  }
+
+  .progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--green), var(--green-3));
+    transition: width .45s ease;
+  }
+
+  .quiz-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .quiz-card::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red) 0 18%, var(--gold) 18% 36%, var(--green) 36% 100%);
+    content: "";
+    opacity: .75;
+  }
+
+  .quiz-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .category-pill {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--cat-tint, #e8f0ec);
+    color: var(--cat-color, var(--green-2));
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .diff-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .diff-pill::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    content: "";
+  }
+
+  #questionText {
+    max-width: 820px;
+    margin: 0 0 24px;
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: 1.16;
+    outline: none;
+  }
+
+  .timer-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .timer-track {
+    flex: 1;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #eee6d7;
+  }
+
+  .timer-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--green-3);
+    transition: width .12s linear, background .3s;
+  }
+
+  .timer-fill.is-low { background: var(--red); }
+
+  .timer-text {
+    min-width: 42px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .timer-text.is-low { color: var(--red); }
+
+  .options { display: grid; gap: 10px; }
+
+  .option {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .18s, background .18s, box-shadow .18s, transform .18s;
+  }
+
+  .option:hover:not(:disabled) {
+    border-color: var(--green-3);
+    background: #f3f8f5;
+    box-shadow: 0 5px 14px rgba(12, 59, 50, .06);
+    transform: translateX(3px);
+  }
+
+  .option-letter {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    transition: background .18s, border-color .18s, color .18s;
+  }
+
+  .option:hover:not(:disabled) .option-letter {
+    border-color: var(--green-3);
+    color: var(--green-2);
+  }
+
+  .option-text {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .option-state {
+    font-size: 16px;
+    font-weight: 900;
+    opacity: 0;
+    transform: scale(.7);
+    transition: opacity .2s, transform .2s;
+  }
+
+  .option.correct {
+    border-color: #2c7a5d;
+    background: #e6f2ea;
+    color: #0c3b32;
+    box-shadow: inset 0 0 0 1px #2c7a5d;
+  }
+
+  .option.correct .option-letter {
+    border-color: #2c7a5d;
+    background: #2c7a5d;
+    color: #fff;
+  }
+
+  .option.correct .option-state {
+    color: #1b6e4f;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .option.wrong {
+    border-color: #c53b52;
+    background: #fbeaed;
+    color: #7b1424;
+    box-shadow: inset 0 0 0 1px #c53b52;
+  }
+
+  .option.wrong .option-letter {
+    border-color: var(--red);
+    background: var(--red);
+    color: #fff;
+  }
+
+  .option.wrong .option-state {
+    color: var(--red);
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .option.eliminated {
+    background: #f5f0e6;
+    opacity: .38;
+    text-decoration: line-through;
+    transform: none;
+  }
+
+  .option:disabled { cursor: default; }
+
+  .lifelines {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .lifelines-label {
+    margin-right: 2px;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  .lifeline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fffdf8;
+    color: var(--ink-soft);
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, opacity .2s;
+  }
+
+  .lifeline:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: #fdf5e3;
+  }
+
+  .lifeline:disabled {
+    opacity: .38;
+    cursor: not-allowed;
+  }
+
+  .lifeline:disabled .lifeline-icon { text-decoration: line-through; }
+
+  .lifeline-icon {
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .feedback {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    gap: 14px;
+    align-items: start;
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid;
+    border-radius: 16px;
+    animation: feedbackIn .3s ease both;
+  }
+
+  .feedback.correct {
+    border-color: #b8dcc6;
+    background: #edf7f0;
+  }
+
+  .feedback.wrong {
+    border-color: #ecc3ca;
+    background: #fdf0f2;
+  }
+
+  .feedback.skip {
+    border-color: #ead39c;
+    background: #fdf6e7;
+  }
+
+  .feedback-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .feedback.wrong .feedback-icon { background: var(--red); }
+  .feedback.skip .feedback-icon { background: var(--gold); }
+
+  .feedback-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .feedback-title {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: -.015em;
+  }
+
+  .points-earned {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #d9eee1;
+    color: var(--green-2);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .feedback-copy {
+    margin: 6px 0 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .explain {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(21, 34, 30, .08);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .explain strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--ink-soft);
+    font-size: 8px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .next-btn {
+    display: inline-flex;
+    align-self: center;
+    gap: 8px;
+    align-items: center;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--green);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+
+  .next-btn:hover {
+    background: var(--green-2);
+    transform: translateY(-1px);
+  }
+
+  .hint-key {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 9px;
+    text-align: center;
+  }
+
+  #resultView {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 0 70px;
+  }
+
+  .result-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(24px, 4vw, 46px);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .result-card::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red) 0 18%, var(--gold) 18% 36%, var(--green) 36% 100%);
+    content: "";
+    opacity: .8;
+  }
+
+  .result-top {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(22px, 4vw, 42px);
+    align-items: center;
+  }
+
+  .result-ring {
+    position: relative;
+    display: grid;
+    width: clamp(150px, 20vw, 190px);
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(var(--green) calc(var(--pct, 0) * 1%), #ece4d4 0);
+    flex: none;
+  }
+
+  .result-ring::before {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: var(--surface);
+    content: "";
+  }
+
+  .result-ring-inner {
+    position: relative;
+    text-align: center;
+  }
+
+  .result-ring strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 42px;
+    letter-spacing: -.06em;
+    line-height: 1;
+  }
+
+  .result-ring span {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .result-copy .eyebrow { margin-bottom: 12px; }
+
+  .result-rank {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4.8vw, 52px);
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1.02;
+  }
+
+  .result-msg {
+    max-width: 560px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .new-record {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 16px;
+    padding: 6px 10px;
+    border: 1px solid #eed9a0;
+    border-radius: 999px;
+    background: #fdf2d8;
+    color: #7a520a;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    animation: recordPop .5s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin: 30px 0 0;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .stat {
+    padding: 10px 14px;
+    border-left: 1px solid var(--line);
+  }
+
+  .stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stat strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 19px;
+    letter-spacing: -.03em;
+    line-height: 1;
+  }
+
+  .stat span {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 13px 18px;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+
+  .btn-primary {
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--green-2);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+    transform: translateY(-1px);
+  }
+
+  .review-section { margin-top: 34px; }
+
+  .section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 12px;
+  }
+
+  .section-head .eyebrow { margin-bottom: 4px; }
+
+  .section-head h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+  }
+
+  .review-count {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .review-list { display: grid; gap: 8px; }
+
+  .review-item {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .review-item summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .review-item summary::-webkit-details-marker { display: none; }
+
+  .review-item summary::after {
+    margin-left: auto;
+    color: var(--muted);
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 15px;
+  }
+
+  .review-item[open] summary::after { content: "−"; }
+
+  .review-status {
+    display: grid;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: #fbe9ec;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .review-cat {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .review-item summary::after { margin-left: 6px; }
+
+  .review-body {
+    padding: 0 16px 16px 46px;
+    color: var(--ink-soft);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .review-answer {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .review-answer span {
+    min-width: 92px;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    line-height: 1.8;
+  }
+
+  .review-answer.correct span { color: #2c7a5d; }
+
+  .review-body p {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    color: var(--muted);
+  }
+
+  .review-perfect {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid #b8dcc6;
+    border-radius: 12px;
+    background: #edf7f0;
+    color: var(--green-2);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .review-perfect span {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .site-footer {
+    display: flex;
+    width: min(1180px, calc(100% - 48px));
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 auto;
+    padding: 24px 0 34px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    z-index: 90;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 18px);
+    transition: opacity .22s, transform .22s;
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  #confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes feedbackIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scoreBump {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.18); color: var(--green-2); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes recordPop {
+    from { opacity: 0; transform: scale(.9) rotate(-2deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+
+  @media (max-width: 980px) {
+    .start-grid { grid-template-columns: minmax(0, 1fr) minmax(340px, .85fr); gap: 36px; }
+    .hero h1 { font-size: clamp(48px, 7vw, 72px); }
+    .result-stats { grid-template-columns: repeat(3, 1fr); }
+    .stat:nth-child(4) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(4) { margin-top: 8px; }
+    .stat:nth-child(5), .stat:nth-child(6) { margin-top: 8px; }
+  }
+
+  @media (max-width: 860px) {
+    .start-grid { grid-template-columns: 1fr; }
+    .hero h1 { max-width: 680px; }
+    .play-panel { position: static; max-width: 620px; }
+    .ledger-preview { max-width: 540px; }
+  }
+
+  @media (max-width: 640px) {
+    .topbar, .app, .site-footer { width: calc(100% - 28px); }
+    .topbar { min-height: 78px; }
+    .brand-mark { width: 40px; height: 40px; }
+    .brand-name { font-size: 17px; }
+    .brand-sub { font-size: 8px; letter-spacing: .14em; }
+    .icon-btn { padding: 8px 10px; }
+    .icon-btn-label { display: none; }
+    .start-grid { padding-top: 18px; gap: 30px; }
+    .hero h1 { font-size: clamp(46px, 13vw, 68px); }
+    .hero-copy { font-size: 15px; }
+    .hero-meta { margin-bottom: 30px; }
+    .hero-meta > div { padding: 0 15px; }
+    .hero-meta strong { font-size: 18px; }
+    .hero-meta span { font-size: 8px; }
+    .ledger-preview { padding: 16px 16px 14px; }
+    .ledger-row { gap: 10px; font-size: 11px; }
+    .ledger-row span:last-child { font-size: 10px; }
+    .ledger-foot { padding-right: 74px; }
+    .play-panel { padding: 18px; border-radius: 20px; }
+    .mode-option { padding: 12px; }
+    .mode-name { font-size: 13px; }
+    .quiz-card { border-radius: 20px; }
+    #questionText { font-size: clamp(25px, 7vw, 34px); }
+    .option { grid-template-columns: 31px 1fr auto; gap: 11px; padding: 13px; }
+    .option-letter { width: 28px; height: 28px; }
+    .option-text { font-size: 13px; }
+    .lifelines { gap: 6px; }
+    .lifeline { padding: 7px 9px; font-size: 8px; }
+    .feedback { grid-template-columns: 34px 1fr; padding: 15px; }
+    .feedback-icon { width: 32px; height: 32px; font-size: 15px; }
+    .next-btn { grid-column: 1 / -1; width: 100%; justify-content: center; }
+    .result-top { grid-template-columns: 1fr; }
+    .result-ring { width: 136px; }
+    .result-stats { grid-template-columns: repeat(2, 1fr); gap: 0; }
+    .stat { padding: 12px 10px; }
+    .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .stat:nth-child(4) { margin-top: 0; }
+    .stat:nth-child(5), .stat:nth-child(6) { margin-top: 0; }
+    .section-head { align-items: start; flex-direction: column; gap: 4px; }
+    .review-body { padding-left: 16px; }
+    .review-cat { display: none; }
+    .site-footer { flex-direction: column; gap: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true" hidden=""></canvas>
+
+<header class="topbar">
+  <div class="brand" aria-label="CUADRA, contabilidad española">
+    <div class="brand-mark" aria-hidden="true"><span class="brand-mark-t">Σ</span></div>
+    <div>
+      <div class="brand-name">CUADRA<span>.</span></div>
+      <div class="brand-sub">Contabilidad española</div>
+    </div>
+  </div>
+  <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Desactivar sonido">
+    <span class="sound-icon" aria-hidden="true">♪</span>
+    <span class="icon-btn-label" id="soundLabel">Sonido</span>
+  </button>
+</header>
+
+<main class="app">
+  <section class="screen" id="startView">
+    <div class="start-grid">
+      <div class="hero">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PGC 2007 · Repaso interactivo</p>
+        <h1>Tu criterio contable, <em>a prueba.</em></h1>
+        <p class="hero-copy">
+          Asientos, IVA, amortizaciones y análisis financiero. Elige tu ritmo, encadena aciertos
+          y aprende con cada explicación. Sin apuntes: solo tú y el debe y el haber.
+        </p>
+
+        <div class="hero-meta" aria-label="Contenido del juego">
+          <div><strong>40</strong><span>preguntas</span></div>
+          <div><strong>5</strong><span>áreas</span></div>
+          <div><strong>3</strong><span>modos</span></div>
+          <div><strong>∞</strong><span>partidas</span></div>
+        </div>
+
+        <div class="ledger-preview" aria-hidden="true">
+          <div class="ledger-top"><span>Asiento modelo</span><span>Nº 001</span></div>
+          <div class="ledger-row"><span>600 Compras de mercaderías</span><span>1.000,00</span></div>
+          <div class="ledger-row"><span>472 HP, IVA soportado</span><span>210,00</span></div>
+          <div class="ledger-row credit"><span>400 Proveedores</span><span>1.210,00</span></div>
+          <div class="ledger-foot"><span>DEBE</span><span>HABER</span></div>
+          <div class="stamp">CUADRA</div>
+        </div>
+      </div>
+
+      <aside class="play-panel" aria-label="Configuración de la partida">
+        <div class="panel-top">
+          <span class="panel-kicker">Prepara tu partida</span>
+          <span class="live-pill">Listo</span>
+        </div>
+
+        <div class="modes" id="modes" role="radiogroup" aria-label="Elige un modo de juego">
+          <button class="mode-option is-selected" type="button" role="radio" aria-checked="true" data-mode="sprint">
+            <span class="mode-radio" aria-hidden="true"></span>
+            <span class="mode-body">
+              <span class="mode-name">Sprint</span>
+              <span class="mode-desc">10 preguntas · 25 s por pregunta</span>
+            </span>
+            <span class="mode-mult">×1</span>
+          </button>
+          <button class="mode-option" type="button" role="radio" aria-checked="false" data-mode="examen">
+            <span class="mode-radio" aria-hidden="true"></span>
+            <span class="mode-body">
+              <span class="mode-name">Examen</span>
+              <span class="mode-desc">15 preguntas · 30 s por pregunta</span>
+            </span>
+            <span class="mode-mult">×1,25</span>
+          </button>
+          <button class="mode-option" type="button" role="radio" aria-checked="false" data-mode="experto">
+            <span class="mode-radio" aria-hidden="true"></span>
+            <span class="mode-body">
+              <span class="mode-name">Experto</span>
+              <span class="mode-desc">20 preguntas · 15 s por pregunta</span>
+            </span>
+            <span class="mode-mult">×1,5</span>
+          </button>
+        </div>
+
+        <div class="best-line">
+          <span id="bestModeLabel">Récord en Sprint</span>
+          <strong id="bestValue">—</strong>
+        </div>
+
+        <button class="start-btn" id="startBtn" type="button">
+          <span id="startBtnLabel">Empezar sprint</span>
+          <span class="start-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="panel-note">
+          Cada partida baraja las preguntas. Los comodines se agotan al usarlos.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="screen" id="gameView" hidden="">
+    <div class="game-top">
+      <div class="game-top-left">
+        <button class="back-btn" id="backBtn" type="button">← Inicio</button>
+        <span class="mode-badge" id="modeBadge">Sprint</span>
+      </div>
+      <div class="game-top-right">
+        <span class="streak-chip" id="streakChip" aria-label="Racha actual: 0">
+          <span class="streak-flame" aria-hidden="true">▲</span>
+          <span>Racha</span>
+          <strong id="streakValue">0</strong>
+        </span>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-meta">
+        <span>Pregunta <strong id="counter">1 / 10</strong></span>
+        <span>Puntos <strong class="score-value" id="scoreValue">0</strong></span>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <article class="quiz-card" aria-labelledby="questionText">
+      <div class="quiz-head">
+        <span class="category-pill" id="categoryPill">Marco PGC</span>
+        <span class="diff-pill" id="diffPill">Dificultad · Media</span>
+      </div>
+
+      <h2 id="questionText" tabindex="-1"></h2>
+
+      <div class="timer-row">
+        <div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timerFill"></div></div>
+        <span class="timer-text" id="timerText" aria-hidden="true">25s</span>
+      </div>
+
+      <div class="options" id="options" role="group" aria-labelledby="questionText"></div>
+
+      <div class="lifelines" aria-label="Comodines">
+        <span class="lifelines-label">Comodines</span>
+        <button class="lifeline" id="fiftyBtn" type="button" aria-label="Usar comodín 50 por 50">
+          <span class="lifeline-icon" aria-hidden="true">½</span> 50:50
+        </button>
+        <button class="lifeline" id="timeBtn" type="button" aria-label="Añadir diez segundos">
+          <span class="lifeline-icon" aria-hidden="true">+</span> 10 s
+        </button>
+        <button class="lifeline" id="skipBtn" type="button" aria-label="Saltar esta pregunta">
+          <span class="lifeline-icon" aria-hidden="true">↷</span> Saltar
+        </button>
+      </div>
+
+      <div class="feedback" id="feedback" role="status" hidden="">
+        <div class="feedback-icon" id="feedbackIcon" aria-hidden="true">✓</div>
+        <div class="feedback-body">
+          <div class="feedback-title-row">
+            <strong class="feedback-title" id="feedbackTitle">¡Correcto!</strong>
+            <span class="points-earned" id="pointsEarned"></span>
+          </div>
+          <p class="feedback-copy" id="feedbackCopy"></p>
+          <div class="explain">
+            <strong>Por qué</strong>
+            <span id="explainText"></span>
+          </div>
+        </div>
+        <button class="next-btn" id="nextBtn" type="button">Siguiente <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+
+    <p class="hint-key">Atajos: <kbd>1</kbd>–<kbd>4</kbd> para responder · <kbd>Enter</kbd> para continuar</p>
+  </section>
+
+  <section class="screen" id="resultView" hidden="">
+    <div class="result-card">
+      <div class="result-top">
+        <div class="result-ring" id="resultRing" style="--pct: 0">
+          <div class="result-ring-inner">
+            <strong id="resultPct">0%</strong>
+            <span>aciertos</span>
+          </div>
+        </div>
+        <div class="result-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Partida finalizada</p>
+          <h2 class="result-rank" id="resultRank">Aprendiz de asientos</h2>
+          <p class="result-msg" id="resultMsg"></p>
+          <div class="new-record" id="newRecord" hidden="">★ Nuevo récord personal</div>
+        </div>
+      </div>
+
+      <div class="result-stats" id="resultStats"></div>
+
+      <div class="result-actions">
+        <button class="btn-primary" id="replayBtn" type="button">Jugar otra vez</button>
+        <button class="btn-secondary" id="changeModeBtn" type="button">Cambiar modo</button>
+      </div>
+
+      <div class="review-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Para repasar</p>
+            <h3>Preguntas falladas</h3>
+          </div>
+          <span class="review-count" id="reviewCount"></span>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>CUADRA · Juego educativo de contabilidad española basado en el PGC 2007.</span>
+  <span>No sustituye el asesoramiento contable o fiscal profesional.</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const CATEGORIES = {
+    marco: { label: "Marco PGC", short: "PGC", color: "#0d5c4a", tint: "#e4f1eb" },
+    asientos: { label: "Partida doble", short: "Asientos", color: "#9a3412", tint: "#fbe9df" },
+    iva: { label: "IVA y fiscalidad", short: "Fiscal", color: "#8a5a00", tint: "#fbf0cf" },
+    cierre: { label: "Cierre y amortización", short: "Cierre", color: "#5b3f8c", tint: "#eee8f9" },
+    analisis: { label: "Análisis financiero", short: "Análisis", color: "#1e4e79", tint: "#e6eff8" }
+  };
+
+  const MODES = {
+    sprint: { label: "Sprint", count: 10, seconds: 25, multiplier: 1 },
+    examen: { label: "Examen", count: 15, seconds: 30, multiplier: 1.25 },
+    experto: { label: "Experto", count: 20, seconds: 15, multiplier: 1.5 }
+  };
+
+  const QUESTIONS = [
+    {
+      id: 1, cat: "marco", diff: "Fácil",
+      q: "¿Qué real decreto aprueba el Plan General de Contabilidad actualmente vigente en España?",
+      options: [
+        "Real Decreto 1514/2007",
+        "Real Decreto 1643/1990",
+        "Ley 43/1995, del Impuesto sobre Sociedades",
+        "Real Decreto 1515/2007"
+      ],
+      answer: 0,
+      explain: "El PGC vigente se aprobó mediante el Real Decreto 1514/2007. El Real Decreto 1515/2007 aprueba el Plan General de Contabilidad de PYMES."
+    },
+    {
+      id: 2, cat: "marco", diff: "Fácil",
+      q: "¿Cuál es la ecuación fundamental del balance de situación?",
+      options: [
+        "Activo = Patrimonio Neto + Pasivo",
+        "Activo = Ingresos − Gastos",
+        "Patrimonio Neto = Activo + Pasivo",
+        "Activo corriente = Pasivo corriente"
+      ],
+      answer: 0,
+      explain: "El balance siempre cuadra: todo lo que la empresa tiene (activo) se financia con recursos propios (patrimonio neto) o ajenos (pasivo)."
+    },
+    {
+      id: 3, cat: "marco", diff: "Media",
+      q: "¿Cuál de las siguientes NO es un principio contable recogido en el PGC?",
+      options: [
+        "Devengo",
+        "Prudencia",
+        "Empresa en funcionamiento",
+        "Capitalización bursátil"
+      ],
+      answer: 3,
+      explain: "El PGC recoge, entre otros, los principios de empresa en funcionamiento, devengo, uniformidad, prudencia, no compensación e importancia relativa. La capitalización bursátil no es un principio contable."
+    },
+    {
+      id: 4, cat: "marco", diff: "Fácil",
+      q: "Según el principio de devengo, ¿cuándo debe registrarse un ingreso?",
+      options: [
+        "Cuando se cobra efectivamente",
+        "Cuando se produce el hecho económico que lo genera, aunque no se haya cobrado",
+        "Solo al cierre del ejercicio",
+        "Cuando se presenta el modelo 303"
+      ],
+      answer: 1,
+      explain: "El devengo atiende al momento en que nace el derecho o la obligación, no al momento del cobro o pago. La tesorería se registra por separado."
+    },
+    {
+      id: 5, cat: "marco", diff: "Fácil",
+      q: "¿En qué grupo del PGC se clasifican las existencias?",
+      options: ["Grupo 2", "Grupo 3", "Grupo 4", "Grupo 5"],
+      answer: 1,
+      explain: "Las existencias están en el grupo 3: mercaderías, materias primas, productos terminados u otros aprovisionamientos."
+    },
+    {
+      id: 6, cat: "marco", diff: "Media",
+      q: "¿En qué plazo deben formularse las cuentas anuales desde el cierre del ejercicio?",
+      options: ["Un mes", "Dos meses", "Tres meses", "Seis meses"],
+      answer: 2,
+      explain: "Los administradores deben formular las cuentas anuales en los tres meses siguientes al cierre. La junta general las aprueba dentro de los seis meses siguientes al cierre."
+    },
+    {
+      id: 7, cat: "marco", diff: "Media",
+      q: "¿Cuál de estos documentos NO forma parte de las cuentas anuales?",
+      options: [
+        "Balance de situación",
+        "Cuenta de pérdidas y ganancias",
+        "Memoria",
+        "Libro diario"
+      ],
+      answer: 3,
+      explain: "Con carácter general, las cuentas anuales incluyen balance, cuenta de pérdidas y ganancias, estado de cambios en el patrimonio neto, estado de flujos de efectivo y memoria. El libro diario es un libro contable, no una cuenta anual."
+    },
+    {
+      id: 8, cat: "marco", diff: "Media",
+      q: "El principio de prudencia exige, entre otras cosas...",
+      options: [
+        "Registrar los beneficios potenciales antes de que se realicen",
+        "Elegir siempre la opción que sobrevalore el activo",
+        "Ser cauto en las estimaciones, sin sobrevalorar activos e ingresos ni infravalorar gastos y pasivos",
+        "Ignorar los riesgos si no están documentados"
+      ],
+      answer: 2,
+      explain: "La prudencia introduce cautela en las estimaciones bajo incertidumbre, pero no permite crear reservas ocultas ni infravalorar sistemáticamente el patrimonio."
+    },
+    {
+      id: 9, cat: "asientos", diff: "Media",
+      q: "Compra mercaderías a crédito por 1.000 € con IVA general del 21%. ¿Cuál es el asiento correcto?",
+      options: [
+        "Debe 600 por 1.210 / Haber 400 por 1.210",
+        "Debe 600 por 1.000 y 472 por 210 / Haber 400 por 1.210",
+        "Debe 400 por 1.210 / Haber 700 por 1.000 y 477 por 210",
+        "Debe 600 por 1.000 / Haber 400 por 1.000"
+      ],
+      answer: 1,
+      explain: "La compra se registra por su base imponible en la cuenta 600 y el IVA soportado en la 472. La deuda total con el proveedor, 1.210 €, va al haber de la 400."
+    },
+    {
+      id: 10, cat: "asientos", diff: "Media",
+      q: "Vende mercaderías a crédito por 2.000 € con IVA del 21%. ¿Qué asiento procede?",
+      options: [
+        "Debe 430 Clientes 2.420 / Haber 700 Ventas 2.000 y 477 IVA repercutido 420",
+        "Debe 430 Clientes 2.000 / Haber 700 Ventas 2.000",
+        "Debe 700 Ventas 2.420 / Haber 430 Clientes 2.420",
+        "Debe 430 Clientes 2.420 / Haber 700 Ventas 2.420"
+      ],
+      answer: 0,
+      explain: "El cliente debe 2.420 €; la empresa reconoce 2.000 € de ventas y 420 € de IVA repercutido, que es una deuda con Hacienda."
+    },
+    {
+      id: 11, cat: "asientos", diff: "Fácil",
+      q: "Cobra por banco 1.210 € de un cliente. ¿Cuál es el asiento?",
+      options: [
+        "Debe 430 Clientes / Haber 572 Banco",
+        "Debe 572 Banco / Haber 430 Clientes",
+        "Debe 570 Caja / Haber 700 Ventas",
+        "Debe 572 Banco / Haber 400 Proveedores"
+      ],
+      answer: 1,
+      explain: "Entra dinero en el banco (debe 572) y se cancela el derecho de cobro frente al cliente (haber 430)."
+    },
+    {
+      id: 12, cat: "asientos", diff: "Media",
+      q: "Compra un ordenador por 1.500 € más 315 € de IVA, pagado por banco. ¿Dónde se registra el equipo?",
+      options: [
+        "Debe 600 Compras 1.815 / Haber 572 Banco 1.815",
+        "Debe 217 Equipos para procesos de información 1.500 y 472 IVA soportado 315 / Haber 572 Banco 1.815",
+        "Debe 572 Banco 1.815 / Haber 217 Equipos 1.500 y 477 IVA repercutido 315",
+        "Debe 217 Equipos 1.815 / Haber 572 Banco 1.815"
+      ],
+      answer: 1,
+      explain: "El ordenador es inmovilizado material y se registra en la cuenta 217 Equipos para procesos de información. El IVA soportado se separa en la 472 y el pago sale del banco."
+    },
+    {
+      id: 13, cat: "asientos", diff: "Fácil",
+      q: "¿Qué cuenta utiliza una empresa para registrar el IVA soportado en sus compras?",
+      options: [
+        "477 Hacienda Pública, IVA repercutido",
+        "472 Hacienda Pública, IVA soportado",
+        "400 Proveedores",
+        "430 Clientes"
+      ],
+      answer: 1,
+      explain: "La 472 recoge el IVA soportado deducible. La 477 recoge el IVA repercutido en las ventas."
+    },
+    {
+      id: 14, cat: "asientos", diff: "Fácil",
+      q: "¿Cuál es el saldo normal de la cuenta 400 Proveedores?",
+      options: ["Deudor", "Acreedor", "Cero", "Indistinto"],
+      answer: 1,
+      explain: "Proveedores es una cuenta de pasivo: normalmente presenta saldo acreedor porque la empresa debe dinero a sus proveedores."
+    },
+    {
+      id: 15, cat: "asientos", diff: "Fácil",
+      q: "Paga una factura de suministros de 300 € mediante transferencia. ¿Cuál es el asiento?",
+      options: [
+        "Debe 628 Suministros 300 / Haber 572 Bancos 300",
+        "Debe 572 Bancos 300 / Haber 628 Suministros 300",
+        "Debe 628 Suministros 300 / Haber 430 Clientes 300",
+        "Debe 400 Proveedores 300 / Haber 628 Suministros 300"
+      ],
+      answer: 0,
+      explain: "El consumo de suministros es un gasto (debe 628) y la salida de dinero del banco un menor activo (haber 572)."
+    },
+    {
+      id: 16, cat: "asientos", diff: "Media",
+      q: "Registra una nómina bruta de 2.000 € que queda pendiente de pago. ¿Qué asiento procede?",
+      options: [
+        "Debe 640 Sueldos y salarios 2.000 / Haber 465 Remuneraciones pendientes de pago 2.000",
+        "Debe 465 Remuneraciones pendientes de pago 2.000 / Haber 640 Sueldos y salarios 2.000",
+        "Debe 572 Bancos 2.000 / Haber 640 Sueldos y salarios 2.000",
+        "Debe 640 Sueldos y salarios 2.000 / Haber 570 Caja 2.000"
+      ],
+      answer: 0,
+      explain: "El gasto de personal se reconoce en la 640 y la deuda con los trabajadores en la 465. En un caso completo se separarían también las retenciones y la Seguridad Social."
+    },
+    {
+      id: 17, cat: "iva", diff: "Fácil",
+      q: "¿Cuál es el tipo general del IVA en España?",
+      options: ["4%", "10%", "21%", "25%"],
+      answer: 2,
+      explain: "El tipo general es el 21%. Existen tipos reducidos del 10% y 4%, además de operaciones exentas."
+    },
+    {
+      id: 18, cat: "iva", diff: "Media",
+      q: "Para la empresa, el IVA soportado en una compra es...",
+      options: ["Un gasto", "Un ingreso", "Un activo (crédito fiscal)", "Un pasivo"],
+      answer: 2,
+      explain: "Si es deducible, el IVA soportado se registra como un derecho frente a Hacienda (472), no como gasto. Si no es deducible, se incorpora al coste o al gasto."
+    },
+    {
+      id: 19, cat: "iva", diff: "Media",
+      q: "El IVA repercutido en las ventas representa para la empresa...",
+      options: ["Un activo", "Un pasivo", "Un gasto", "Patrimonio neto"],
+      answer: 1,
+      explain: "La empresa cobra el IVA por cuenta de Hacienda: es una deuda (477) hasta que liquida el impuesto."
+    },
+    {
+      id: 20, cat: "iva", diff: "Media",
+      q: "En el trimestre, el IVA repercutido es 5.000 € y el IVA soportado 3.500 €. ¿Cuál es el resultado de la liquidación?",
+      options: [
+        "1.500 € a ingresar",
+        "1.500 € a devolver",
+        "8.500 € a ingresar",
+        "0 €"
+      ],
+      answer: 0,
+      explain: "Se resta el IVA soportado deducible del repercutido: 5.000 − 3.500 = 1.500 €. Si el resultado fuera negativo, podría compensarse o solicitarse la devolución según el caso."
+    },
+    {
+      id: 21, cat: "iva", diff: "Fácil",
+      q: "¿Qué modelo se presenta para la autoliquidación trimestral del IVA?",
+      options: ["Modelo 111", "Modelo 130", "Modelo 303", "Modelo 200"],
+      answer: 2,
+      explain: "El modelo 303 es la autoliquidación periódica de IVA. El 111 recoge retenciones del trabajo, el 130 el pago fraccionado de IRPF y el 200 el Impuesto sobre Sociedades."
+    },
+    {
+      id: 22, cat: "iva", diff: "Media",
+      q: "¿Cuál de estas operaciones suele estar exenta de IVA?",
+      options: [
+        "Venta de ordenadores",
+        "Servicios médicos",
+        "Asesoría fiscal",
+        "Servicio de restaurante"
+      ],
+      answer: 1,
+      explain: "Los servicios médicos, sanitarios, educativos, financieros o de seguros suelen estar exentos en los términos de la ley del IVA. La asesoría y la hostelería tributan."
+    },
+    {
+      id: 23, cat: "iva", diff: "Alta",
+      q: "Un profesional emite una factura con retención de IRPF. ¿Qué efecto tiene la retención?",
+      options: [
+        "Aumenta el IVA repercutido",
+        "Reduce el importe que cobra el profesional y se ingresa en Hacienda",
+        "Es un gasto deducible para el cliente",
+        "Se suma al precio de la factura"
+      ],
+      answer: 1,
+      explain: "El cliente retiene una parte del honorario y la ingresa en Hacienda mediante el modelo 111. El profesional cobra menos, pero la retención se le tiene en cuenta en su IRPF."
+    },
+    {
+      id: 24, cat: "iva", diff: "Alta",
+      q: "¿Cuándo se aplica la regla de prorrata del IVA?",
+      options: [
+        "Siempre que la empresa venda a crédito",
+        "Cuando se realizan simultáneamente operaciones con derecho a deducción y operaciones exentas",
+        "Solo si la empresa es sociedad anónima",
+        "Cuando el IVA soportado supera al repercutido"
+      ],
+      answer: 1,
+      explain: "La prorrata limita la deducción del IVA soportado cuando la empresa realiza a la vez actividades que generan derecho a deducir y actividades exentas que no lo generan."
+    },
+    {
+      id: 25, cat: "cierre", diff: "Media",
+      q: "¿Cuál es la fórmula de la amortización lineal?",
+      options: [
+        "Valor de adquisición / vida útil",
+        "(Valor de adquisición − valor residual) / vida útil",
+        "(Valor de adquisición + valor residual) × vida útil",
+        "Valor de adquisición × tasa de IVA"
+      ],
+      answer: 1,
+      explain: "El método lineal reparte de forma constante la base amortizable, es decir, el valor de adquisición menos el valor residual, durante la vida útil."
+    },
+    {
+      id: 26, cat: "cierre", diff: "Media",
+      q: "¿Cuál es el asiento de la amortización anual del inmovilizado material?",
+      options: [
+        "Debe 281 Amortización acumulada / Haber 681 Amortización",
+        "Debe 681 Amortización del inmovilizado material / Haber 281 Amortización acumulada",
+        "Debe 217 Equipos / Haber 572 Banco",
+        "Debe 681 Amortización / Haber 572 Banco"
+      ],
+      answer: 1,
+      explain: "La amortización es un gasto (debe 681) y se acumula como menor valor del activo (haber 281). No implica una salida de caja."
+    },
+    {
+      id: 27, cat: "cierre", diff: "Fácil",
+      q: "¿Qué elemento del inmovilizado material no se amortiza con carácter general?",
+      options: ["Maquinaria", "Terrenos", "Edificios", "Vehículos"],
+      answer: 1,
+      explain: "Los terrenos tienen, con carácter general, vida útil indefinida y no se amortizan. Los edificios sí, salvo que formen parte de una inversión inmobiliaria medida por valor razonable."
+    },
+    {
+      id: 28, cat: "cierre", diff: "Fácil",
+      q: "Una empresa tiene ingresos de 100.000 € y gastos de 80.000 €. ¿Cuál es el resultado antes de impuestos?",
+      options: [
+        "20.000 € de beneficio",
+        "20.000 € de pérdida",
+        "180.000 € de beneficio",
+        "80.000 € de beneficio"
+      ],
+      answer: 0,
+      explain: "Resultado = ingresos − gastos = 100.000 − 80.000 = 20.000 € de beneficio antes de impuestos."
+    },
+    {
+      id: 29, cat: "cierre", diff: "Media",
+      q: "¿A qué cuenta se trasladan los ingresos y gastos al regularizar el ejercicio?",
+      options: [
+        "100 Capital social",
+        "129 Resultado del ejercicio",
+        "113 Reservas voluntarias",
+        "570 Caja"
+      ],
+      answer: 1,
+      explain: "La cuenta 129 recoge el resultado del ejercicio. Los grupos 6 y 7 se saldan contra ella en el asiento de regularización."
+    },
+    {
+      id: 30, cat: "cierre", diff: "Media",
+      q: "La amortización acumulada del inmovilizado material (cuenta 281) es...",
+      options: [
+        "Una cuenta de gasto",
+        "Una cuenta compensadora del activo con saldo acreedor",
+        "Una cuenta de pasivo corriente",
+        "Una cuenta de patrimonio neto"
+      ],
+      answer: 1,
+      explain: "La 281 aparece en el activo con signo negativo: reduce el valor contable del inmovilizado. Su saldo es acreedor."
+    },
+    {
+      id: 31, cat: "cierre", diff: "Alta",
+      q: "¿Qué cuenta se utiliza para regularizar las existencias al cierre?",
+      options: [
+        "610 Variación de existencias",
+        "700 Ventas",
+        "400 Proveedores",
+        "129 Resultado del ejercicio"
+      ],
+      answer: 0,
+      explain: "Al cierre se ajustan las existencias con la cuenta 610: se regularizan las iniciales y se incorporan las finales, trasladando la variación al resultado."
+    },
+    {
+      id: 32, cat: "cierre", diff: "Alta",
+      q: "¿Qué hace el asiento de cierre?",
+      options: [
+        "Cierra las cuentas de ingresos y gastos",
+        "Salda las cuentas de balance para iniciar el ejercicio siguiente",
+        "Calcula la amortización del ejercicio",
+        "Registra el pago del Impuesto sobre Sociedades"
+      ],
+      answer: 1,
+      explain: "El asiento de cierre salda las cuentas patrimoniales del balance. El cierre de ingresos y gastos se hace antes, en la regularización, contra la 129."
+    },
+    {
+      id: 33, cat: "analisis", diff: "Fácil",
+      q: "¿Cómo se calcula el fondo de maniobra?",
+      options: [
+        "Activo corriente − Pasivo corriente",
+        "Activo total − Pasivo total",
+        "Patrimonio neto − Pasivo corriente",
+        "Ingresos − Gastos"
+      ],
+      answer: 0,
+      explain: "El fondo de maniobra es la parte del activo corriente financiada con recursos permanentes. También equivale a Patrimonio Neto + Pasivo no corriente − Activo no corriente."
+    },
+    {
+      id: 34, cat: "analisis", diff: "Fácil",
+      q: "¿Qué mide el ratio de liquidez corriente?",
+      options: [
+        "Activo corriente / Pasivo corriente",
+        "Pasivo / Patrimonio neto",
+        "Beneficio / Ventas",
+        "Activo no corriente / Activo total"
+      ],
+      answer: 0,
+      explain: "El ratio de liquidez corriente compara los activos a corto plazo con las deudas a corto plazo. Un valor inferior a 1 puede indicar tensión de liquidez."
+    },
+    {
+      id: 35, cat: "analisis", diff: "Media",
+      q: "Un fondo de maniobra negativo suele indicar...",
+      options: [
+        "Mayor capacidad para pagar deudas a corto plazo",
+        "Posible tensión de liquidez a corto plazo",
+        "Que la empresa no tiene deudas",
+        "Que el beneficio es negativo con seguridad"
+      ],
+      answer: 1,
+      explain: "Un fondo de maniobra negativo significa que el pasivo corriente supera al activo corriente. Puede ser habitual en algunos negocios, pero suele señalar tensión de liquidez."
+    },
+    {
+      id: 36, cat: "analisis", diff: "Fácil",
+      q: "¿Cuál de estos elementos forma parte del activo no corriente?",
+      options: ["Clientes", "Existencias", "Maquinaria", "Caja"],
+      answer: 2,
+      explain: "La maquinaria es inmovilizado material y pertenece al activo no corriente. Clientes, existencias y caja son activos corrientes."
+    },
+    {
+      id: 37, cat: "analisis", diff: "Fácil",
+      q: "¿Cuál de estas partidas forma parte del patrimonio neto?",
+      options: ["Proveedores", "Reservas", "Clientes", "Deudas a corto plazo"],
+      answer: 1,
+      explain: "El patrimonio neto incluye capital, reservas, resultados acumulados y ajustes por valoración. Proveedores y deudas son pasivos; clientes, un activo."
+    },
+    {
+      id: 38, cat: "analisis", diff: "Fácil",
+      q: "¿Qué refleja la cuenta de pérdidas y ganancias?",
+      options: [
+        "La situación patrimonial en una fecha concreta",
+        "Los ingresos y gastos del periodo y el resultado",
+        "Los cobros y pagos del periodo",
+        "Los cambios en el patrimonio neto"
+      ],
+      answer: 1,
+      explain: "La cuenta de pérdidas y ganancias es dinámica: recoge ingresos y gastos del ejercicio y determina el resultado. El balance muestra la situación patrimonial a una fecha."
+    },
+    {
+      id: 39, cat: "analisis", diff: "Alta",
+      q: "El ratio de endeudamiento se calcula como Pasivo / Activo total. Si vale 0,60, significa que...",
+      options: [
+        "El 60% de los activos se financia con deuda",
+        "El 60% de los beneficios se reparte como dividendos",
+        "La empresa tiene un 60% de liquidez",
+        "El patrimonio neto es el 60% del activo"
+      ],
+      answer: 0,
+      explain: "El ratio mide el peso de la financiación ajena sobre el total del activo. Si es 0,60, el 60% de los activos se financia con pasivo y el 40% con patrimonio neto."
+    },
+    {
+      id: 40, cat: "analisis", diff: "Media",
+      q: "Un activo se clasifica como corriente cuando...",
+      options: [
+        "Se espera realizar, vender o consumir en el ciclo normal de explotación",
+        "Siempre permanece más de 12 meses en la empresa",
+        "Es un terreno o un edificio",
+        "No puede convertirse en efectivo"
+      ],
+      answer: 0,
+      explain: "Un activo es corriente si se espera realizar en el ciclo normal de explotación, se mantiene para negociar, se espera realizar en los 12 meses siguientes o es efectivo o equivalente."
+    }
+  ];
+
+  const LETTERS = ["A", "B", "C", "D"];
+  const DIFFICULTY_FACTOR = { "Fácil": 1, "Media": 1.25, "Alta": 1.5 };
+  const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const el = {
+    startView: document.getElementById("startView"),
+    gameView: document.getElementById("gameView"),
+    resultView: document.getElementById("resultView"),
+    modes: document.getElementById("modes"),
+    startBtn: document.getElementById("startBtn"),
+    startBtnLabel: document.getElementById("startBtnLabel"),
+    bestModeLabel: document.getElementById("bestModeLabel"),
+    bestValue: document.getElementById("bestValue"),
+    soundBtn: document.getElementById("soundBtn"),
+    soundLabel: document.getElementById("soundLabel"),
+    backBtn: document.getElementById("backBtn"),
+    modeBadge: document.getElementById("modeBadge"),
+    streakChip: document.getElementById("streakChip"),
+    streakValue: document.getElementById("streakValue"),
+    counter: document.getElementById("counter"),
+    scoreValue: document.getElementById("scoreValue"),
+    progressFill: document.getElementById("progressFill"),
+    categoryPill: document.getElementById("categoryPill"),
+    diffPill: document.getElementById("diffPill"),
+    questionText: document.getElementById("questionText"),
+    timerFill: document.getElementById("timerFill"),
+    timerText: document.getElementById("timerText"),
+    options: document.getElementById("options"),
+    fiftyBtn: document.getElementById("fiftyBtn"),
+    timeBtn: document.getElementById("timeBtn"),
+    skipBtn: document.getElementById("skipBtn"),
+    feedback: document.getElementById("feedback"),
+    feedbackIcon: document.getElementById("feedbackIcon"),
+    feedbackTitle: document.getElementById("feedbackTitle"),
+    pointsEarned: document.getElementById("pointsEarned"),
+    feedbackCopy: document.getElementById("feedbackCopy"),
+    explainText: document.getElementById("explainText"),
+    nextBtn: document.getElementById("nextBtn"),
+    resultRing: document.getElementById("resultRing"),
+    resultPct: document.getElementById("resultPct"),
+    resultRank: document.getElementById("resultRank"),
+    resultMsg: document.getElementById("resultMsg"),
+    newRecord: document.getElementById("newRecord"),
+    resultStats: document.getElementById("resultStats"),
+    replayBtn: document.getElementById("replayBtn"),
+    changeModeBtn: document.getElementById("changeModeBtn"),
+    reviewCount: document.getElementById("reviewCount"),
+    reviewList: document.getElementById("reviewList"),
+    toast: document.getElementById("toast"),
+    confetti: document.getElementById("confetti")
+  };
+
+  const state = {
+    mode: "sprint",
+    questions: [],
+    index: 0,
+    score: 0,
+    correct: 0,
+    wrong: 0,
+    skipped: 0,
+    streak: 0,
+    maxStreak: 0,
+    answered: false,
+    answers: [],
+    timeLeft: 0,
+    timerDuration: 0,
+    timerStartedAt: 0,
+    timerId: null,
+    soundOn: true,
+    startedAt: 0,
+    finished: false,
+    lifelines: { fifty: false, time: false, skip: false }
+  };
+
+  let audioCtx = null;
+  let toastTimer = null;
+  let confettiToken = 0;
+
+  function storageGet(key, fallback) {
+    try {
+      const value = window.localStorage.getItem(key);
+      return value === null ? fallback : value;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function storageSet(key, value) {
+    try {
+      window.localStorage.setItem(key, String(value));
+    } catch (error) {
+      /* El juego sigue funcionando sin almacenamiento local. */
+    }
+  }
+
+  function formatScore(value) {
+    return new Intl.NumberFormat("es-ES").format(value);
+  }
+
+  function getBest(mode) {
+    const parsed = parseInt(storageGet("cuadra-best-" + mode, "0"), 10);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+
+  function setBest(mode, score) {
+    storageSet("cuadra-best-" + mode, score);
+  }
+
+  function shuffle(items) {
+    const copy = items.slice();
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
+  }
+
+  function pickQuestions(count) {
+    const buckets = Object.keys(CATEGORIES).map((category) =>
+      shuffle(QUESTIONS.filter((question) => question.cat === category))
+    );
+    const selected = [];
+
+    while (selected.length < count) {
+      let addedInPass = false;
+      for (const bucket of buckets) {
+        if (selected.length >= count) break;
+        if (bucket.length) {
+          selected.push(bucket.pop());
+          addedInPass = true;
+        }
+      }
+      if (!addedInPass) break;
+    }
+
+    return shuffle(selected);
+  }
+
+  function showToast(message) {
+    window.clearTimeout(toastTimer);
+    el.toast.textContent = message;
+    el.toast.classList.add("is-visible");
+    toastTimer = window.setTimeout(() => {
+      el.toast.classList.remove("is-visible");
+    }, 1900);
+  }
+
+  function ensureAudio() {
+    if (!state.soundOn) return null;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    if (!audioCtx) {
+      try {
+        audioCtx = new AudioContextClass();
+      } catch (error) {
+        return null;
+      }
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function tone(frequency, duration, type, volume, delay) {
+    if (!state.soundOn) return;
+    const context = ensureAudio();
+    if (!context) return;
+    try {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const start = context.currentTime + (delay || 0);
+      oscillator.type = type || "sine";
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.03, start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      oscillator.connect(gain).connect(context.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration + 0.03);
+    } catch (error) {
+      /* El audio es opcional. */
+    }
+  }
+
+  function playTone(kind) {
+    if (!state.soundOn) return;
+    if (kind === "start") {
+      tone(392, 0.09, "sine", 0.025, 0);
+      tone(523.25, 0.14, "sine", 0.025, 0.08);
+    } else if (kind === "correct") {
+      tone(523.25, 0.09, "sine", 0.03, 0);
+      tone(659.25, 0.09, "sine", 0.03, 0.075);
+      tone(783.99, 0.16, "sine", 0.025, 0.15);
+    } else if (kind === "wrong") {
+      tone(196, 0.12, "triangle", 0.028, 0);
+      tone(164.81, 0.18, "triangle", 0.024, 0.1);
+    } else if (kind === "pop") {
+      tone(659.25, 0.05, "sine", 0.02, 0);
+    } else if (kind === "win") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
+        tone(frequency, 0.18, "sine", 0.026, index * 0.09);
+      });
+    } else if (kind === "lose") {
+      tone(329.63, 0.15, "triangle", 0.02, 0);
+      tone(261.63, 0.24, "triangle", 0.02, 0.12);
+    }
+  }
+
+  function renderSound() {
+    el.soundBtn.classList.toggle("is-muted", !state.soundOn);
+    el.soundBtn.setAttribute("aria-pressed", String(state.soundOn));
+    el.soundBtn.setAttribute("aria-label", state.soundOn ? "Desactivar sonido" : "Activar sonido");
+    el.soundLabel.textContent = state.soundOn ? "Sonido" : "Silencio";
+  }
+
+  function selectMode(mode) {
+    if (!MODES[mode]) return;
+    state.mode = mode;
+    document.querySelectorAll(".mode-option").forEach((button) => {
+      const isSelected = button.dataset.mode === mode;
+      button.classList.toggle("is-selected", isSelected);
+      button.setAttribute("aria-checked", String(isSelected));
+    });
+
+    const config = MODES[mode];
+    el.startBtnLabel.textContent = "Empezar " + config.label.toLowerCase();
+    el.bestModeLabel.textContent = "Récord en " + config.label;
+    const best = getBest(mode);
+    el.bestValue.textContent = best > 0 ? formatScore(best) + " pts" : "—";
+  }
+
+  function showView(name) {
+    el.startView.hidden = name !== "start";
+    el.gameView.hidden = name !== "game";
+    el.resultView.hidden = name !== "result";
+    window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth" });
+  }
+
+  function startGame(mode) {
+    const config = MODES[mode];
+    if (!config) return;
+
+    stopTimer();
+    hideConfetti();
+    state.mode = mode;
+    state.questions = pickQuestions(config.count);
+    state.index = 0;
+    state.score = 0;
+    state.correct = 0;
+    state.wrong = 0;
+    state.skipped = 0;
+    state.streak = 0;
+    state.maxStreak = 0;
+    state.answered = false;
+    state.answers = [];
+    state.finished = false;
+    state.startedAt = Date.now();
+    state.lifelines = { fifty: false, time: false, skip: false };
+
+    el.modeBadge.textContent = config.label;
+    updateScore();
+    updateStreak();
+    showView("game");
+    renderQuestion();
+    playTone("start");
+  }
+
+  function renderQuestion() {
+    const question = state.questions[state.index];
+    if (!question) {
+      finishGame();
+      return;
+    }
+
+    const config = MODES[state.mode];
+    const category = CATEGORIES[question.cat];
+
+    state.answered = false;
+    state.timerDuration = config.seconds;
+    state.timeLeft = config.seconds;
+
+    el.feedback.hidden = true;
+    el.feedback.className = "feedback";
+    el.feedbackIcon.textContent = "✓";
+    el.feedbackTitle.textContent = "";
+    el.pointsEarned.textContent = "";
+    el.pointsEarned.hidden = true;
+    el.feedbackCopy.textContent = "";
+    el.explainText.textContent = "";
+
+    el.counter.textContent = (state.index + 1) + " / " + state.questions.length;
+    el.progressFill.style.width = ((state.index / state.questions.length) * 100) + "%";
+
+    el.categoryPill.textContent = category.label;
+    el.categoryPill.style.setProperty("--cat-color", category.color);
+    el.categoryPill.style.setProperty("--cat-tint", category.tint);
+    el.diffPill.textContent = "Dificultad · " + question.diff;
+
+    el.questionText.textContent = question.q;
+    el.options.innerHTML = question.options.map((option, index) => (
+      '<button class="option" type="button" data-index="' + index + '">' +
+        '<span class="option-letter" aria-hidden="true">' + LETTERS[index] + '</span>' +
+        '<span class="option-text">' + escapeHTML(option) + '</span>' +
+        '<span class="option-state" aria-hidden="true"></span>' +
+      '</button>'
+    )).join("");
+
+    updateLifelines();
+    updateScore();
+    updateStreak();
+    renderTimer();
+    startTimer(config.seconds);
+
+    window.requestAnimationFrame(() => {
+      el.questionText.focus({ preventScroll: true });
+    });
+  }
+
+  function startTimer(seconds) {
+    stopTimer();
+    state.timerDuration = seconds;
+    state.timeLeft = seconds;
+    state.timerStartedAt = performance.now();
+    renderTimer();
+
+    state.timerId = window.setInterval(() => {
+      if (state.answered) return;
+      const elapsed = (performance.now() - state.timerStartedAt) / 1000;
+      state.timeLeft = Math.max(0, state.timerDuration - elapsed);
+      renderTimer();
+      if (state.timeLeft <= 0) {
+        state.timeLeft = 0;
+        handleTimeout();
+      }
+    }, 100);
+  }
+
+  function stopTimer() {
+    if (state.timerId !== null) {
+      window.clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function renderTimer() {
+    const ratio = state.timerDuration > 0 ? state.timeLeft / state.timerDuration : 0;
+    const percentage = Math.max(0, Math.min(100, ratio * 100));
+    el.timerFill.style.width = percentage + "%";
+
+    const seconds = Math.max(0, Math.ceil(state.timeLeft));
+    el.timerText.textContent = seconds + "s";
+
+    const low = state.timeLeft <= 5;
+    el.timerFill.classList.toggle("is-low", low);
+    el.timerText.classList.toggle("is-low", low);
+  }
+
+  function updateScore() {
+    el.scoreValue.textContent = formatScore(state.score);
+  }
+
+  function updateStreak() {
+    el.streakValue.textContent = state.streak;
+    el.streakChip.classList.toggle("is-hot", state.streak >= 2);
+    el.streakChip.setAttribute("aria-label", "Racha actual: " + state.streak);
+  }
+
+  function updateLifelines() {
+    el.fiftyBtn.disabled = state.lifelines.fifty || state.answered;
+    el.timeBtn.disabled = state.lifelines.time || state.answered;
+    el.skipBtn.disabled = state.lifelines.skip || state.answered;
+  }
+
+  function calculatePoints(question, remaining) {
+    const base = 100;
+    const timeRatio = state.timerDuration > 0 ? Math.max(0, Math.min(1, remaining / state.timerDuration)) : 0;
+    const timeBonus = Math.round(timeRatio * 60);
+    const streakBonus = Math.min(state.streak, 5) * 20;
+    const difficulty = DIFFICULTY_FACTOR[question.diff] || 1;
+    const modeMultiplier = MODES[state.mode].multiplier || 1;
+    return Math.round((base + timeBonus + streakBonus) * difficulty * modeMultiplier);
+  }
+
+  function bumpScore() {
+    el.scoreValue.classList.remove("is-bumping");
+    void el.scoreValue.offsetWidth;
+    el.scoreValue.classList.add("is-bumping");
+  }
+
+  function handleTimeout() {
+    if (state.answered) return;
+    selectAnswer(null, "timeout");
+  }
+
+  function selectAnswer(selectedIndex, reason) {
+    if (state.answered) return;
+    state.answered = true;
+    stopTimer();
+
+    const question = state.questions[state.index];
+    const isTimeout = reason === "timeout";
+    const isSkip = reason === "skip";
+    const isCorrect = selectedIndex === question.answer;
+    let earned = 0;
+
+    if (isCorrect) {
+      state.correct += 1;
+      state.streak += 1;
+      state.maxStreak = Math.max(state.maxStreak, state.streak);
+      earned = calculatePoints(question, state.timeLeft);
+      state.score += earned;
+    } else {
+      state.streak = 0;
+      if (isSkip) {
+        state.skipped += 1;
+      } else {
+        state.wrong += 1;
+      }
+    }
+
+    state.answers[state.index] = {
+      question: question,
+      selected: selectedIndex,
+      correct: isCorrect,
+      skipped: isSkip,
+      timedOut: isTimeout,
+      earned: earned
+    };
+
+    markOptions(question, selectedIndex, isCorrect);
+    renderFeedback(question, selectedIndex, isCorrect, isTimeout, isSkip, earned);
+    updateScore();
+    updateStreak();
+    updateLifelines();
+
+    if (isCorrect) {
+      bumpScore();
+      playTone("correct");
+    } else if (isSkip || isTimeout) {
+      playTone("pop");
+    } else {
+      playTone("wrong");
+    }
+
+    el.nextBtn.focus({ preventScroll: true });
+
+    if (window.innerWidth < 760) {
+      window.setTimeout(() => {
+        el.feedback.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "nearest" });
+      }, 50);
+    }
+  }
+
+  function markOptions(question, selectedIndex, isCorrect) {
+    const buttons = Array.from(el.options.querySelectorAll(".option"));
+    buttons.forEach((button, index) => {
+      button.disabled = true;
+      const stateLabel = button.querySelector(".option-state");
+
+      if (index === question.answer) {
+        button.classList.add("correct");
+        stateLabel.textContent = "✓";
+      } else if (index === selectedIndex && !isCorrect) {
+        button.classList.add("wrong");
+        stateLabel.textContent = "×";
+      }
+    });
+  }
+
+  function renderFeedback(question, selectedIndex, isCorrect, isTimeout, isSkip, earned) {
+    el.feedback.hidden = false;
+    el.feedbackTitle.textContent = "";
+    el.pointsEarned.textContent = "";
+    el.pointsEarned.hidden = true;
+
+    if (isSkip) {
+      el.feedback.className = "feedback skip";
+      el.feedbackIcon.textContent = "↷";
+      el.feedbackTitle.textContent = "Pregunta saltada";
+      el.feedbackCopy.textContent = "No suma puntos, pero te llevas la explicación para la próxima.";
+    } else if (isTimeout) {
+      el.feedback.className = "feedback wrong";
+      el.feedbackIcon.textContent = "!";
+      el.feedbackTitle.textContent = "Se acabó el tiempo";
+      el.feedbackCopy.textContent = "La respuesta correcta era la " + LETTERS[question.answer] + ".";
+    } else if (isCorrect) {
+      el.feedback.className = "feedback correct";
+      el.feedbackIcon.textContent = "✓";
+      el.feedbackTitle.textContent = "¡Correcto!";
+      el.feedbackCopy.textContent = "Buen criterio. Sumas puntos y mantienes la racha.";
+      el.pointsEarned.hidden = false;
+      el.pointsEarned.textContent = "+" + formatScore(earned) + " pts";
+    } else {
+      el.feedback.className = "feedback wrong";
+      el.feedbackIcon.textContent = "×";
+      el.feedbackTitle.textContent = "No era esa";
+      el.feedbackCopy.textContent = "La respuesta correcta era la " + LETTERS[question.answer] + ".";
+      if (selectedIndex === null) {
+        el.feedbackCopy.textContent = "No respondiste a tiempo. La respuesta correcta era la " + LETTERS[question.answer] + ".";
+      }
+    }
+
+    el.explainText.textContent = question.explain;
+    el.nextBtn.innerHTML = state.index === state.questions.length - 1
+      ? 'Ver resultados <span aria-hidden="true">→</span>'
+      : 'Siguiente <span aria-hidden="true">→</span>';
+  }
+
+  function nextQuestion() {
+    if (!state.answered || state.finished) return;
+    if (state.index >= state.questions.length - 1) {
+      finishGame();
+      return;
+    }
+    state.index += 1;
+    renderQuestion();
+  }
+
+  function useFifty() {
+    if (state.answered || state.lifelines.fifty) return;
+    const question = state.questions[state.index];
+    const buttons = Array.from(el.options.querySelectorAll(".option"));
+    const candidates = buttons.filter((button, index) => index !== question.answer && !button.disabled);
+    const remove = shuffle(candidates).slice(0, Math.min(2, Math.max(0, candidates.length - 1)));
+
+    remove.forEach((button) => {
+      button.classList.add("eliminated");
+      button.disabled = true;
+    });
+
+    state.lifelines.fifty = true;
+    updateLifelines();
+    showToast("50:50 · dos opciones descartadas");
+    playTone("pop");
+  }
+
+  function useTime() {
+    if (state.answered || state.lifelines.time) return;
+    state.lifelines.time = true;
+    state.timerDuration += 10;
+    state.timeLeft += 10;
+    renderTimer();
+    updateLifelines();
+    showToast("+10 segundos añadidos");
+    playTone("pop");
+  }
+
+  function useSkip() {
+    if (state.answered || state.lifelines.skip) return;
+    state.lifelines.skip = true;
+    selectAnswer(null, "skip");
+  }
+
+  function rankFor(percentage) {
+    if (percentage === 100) {
+      return {
+        title: "Cuadre perfecto",
+        message: "Debe y haber en perfecta armonía. Tienes el PGC en la cabeza y no se te escapa un asiento."
+      };
+    }
+    if (percentage >= 90) {
+      return {
+        title: "Maestro del PGC",
+        message: "Nivel de controller. Te mueves por la contabilidad española con soltura y criterio."
+      };
+    }
+    if (percentage >= 75) {
+      return {
+        title: "Técnico contable",
+        message: "Base sólida. Repasa los detalles que se te han escapado y el siguiente cuadre es tuyo."
+      };
+    }
+    if (percentage >= 60) {
+      return {
+        title: "Auxiliar prometedor",
+        message: "Vas por buen camino. Las explicaciones de esta partida son tu mejor asiento de ajuste."
+      };
+    }
+    if (percentage >= 40) {
+      return {
+        title: "Aprendiz de asientos",
+        message: "Ya distingues el debe del haber. Toca repasar los fundamentos y volver a intentarlo."
+      };
+    }
+    return {
+      title: "Primera toma de contacto",
+      message: "Todo gran balance empieza con un primer asiento. Lee las explicaciones y dale otra vuelta."
+    };
+  }
+
+  function finishGame() {
+    stopTimer();
+    state.finished = true;
+
+    const total = state.questions.length;
+    const percentage = total > 0 ? Math.round((state.correct / total) * 100) : 0;
+    const rank = rankFor(percentage);
+    const elapsed = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+    const minutes = Math.floor(elapsed / 60);
+    const seconds = String(elapsed % 60).padStart(2, "0");
+
+    el.resultPct.textContent = percentage + "%";
+    el.resultRing.style.setProperty("--pct", percentage);
+    el.resultRank.textContent = rank.title;
+    el.resultMsg.textContent = rank.message;
+
+    const previousBest = getBest(state.mode);
+    const isRecord = state.score > previousBest;
+    if (isRecord) setBest(state.mode, state.score);
+    el.newRecord.hidden = !isRecord;
+
+    const stats = [
+      ["Puntos", formatScore(state.score)],
+      ["Aciertos", state.correct + "/" + total],
+      ["Fallos", String(state.wrong)],
+      ["Saltadas", String(state.skipped)],
+      ["Racha máx.", String(state.maxStreak)],
+      ["Tiempo", minutes + ":" + seconds]
+    ];
+    el.resultStats.innerHTML = stats.map((stat) => (
+      '<div class="stat"><strong>' + stat[1] + '</strong><span>' + stat[0] + '</span></div>'
+    )).join("");
+
+    renderReview();
+    selectMode(state.mode);
+    showView("result");
+
+    if (percentage >= 70 && !REDUCED_MOTION) {
+      launchConfetti();
+    }
+    playTone(percentage >= 70 ? "win" : "lose");
+  }
+
+  function renderReview() {
+    const failed = state.answers.filter((answer) => answer && !answer.correct);
+    const total = state.questions.length;
+
+    el.reviewCount.textContent = failed.length === 0
+      ? "Sin fallos"
+      : failed.length + " de " + total;
+
+    if (failed.length === 0) {
+      el.reviewList.innerHTML = (
+        '<div class="review-perfect"><span aria-hidden="true">✓</span>' +
+        '<div>Pleno al ' + (total > 0 ? "100" : "0") + '%. No hay nada que repasar: esta partida ha cuadrado a la primera.</div></div>'
+      );
+      return;
+    }
+
+    el.reviewList.innerHTML = failed.map((answer) => {
+      let yourAnswer = "Sin responder";
+      if (answer.skipped) {
+        yourAnswer = "Saltada";
+      } else if (!answer.timedOut && answer.selected !== null) {
+        yourAnswer = LETTERS[answer.selected] + ". " + answer.question.options[answer.selected];
+      }
+
+      return (
+        '<details class="review-item">' +
+          '<summary>' +
+            '<span class="review-status" aria-hidden="true">×</span>' +
+            '<span>' + escapeHTML(answer.question.q) + '</span>' +
+            '<span class="review-cat">' + escapeHTML(CATEGORIES[answer.question.cat].short) + '</span>' +
+          '</summary>' +
+          '<div class="review-body">' +
+            '<div class="review-answer"><span>Tu respuesta</span><div>' + escapeHTML(yourAnswer) + '</div></div>' +
+            '<div class="review-answer correct"><span>Correcta</span><div>' +
+              escapeHTML(LETTERS[answer.question.answer] + ". " + answer.question.options[answer.question.answer]) +
+            '</div></div>' +
+            '<p>' + escapeHTML(answer.question.explain) + '</p>' +
+          '</div>' +
+        '</details>'
+      );
+    }).join("");
+  }
+
+  function exitToStart() {
+    stopTimer();
+    hideConfetti();
+    state.finished = true;
+    state.answered = false;
+    state.questions = [];
+    showView("start");
+    selectMode(state.mode);
+  }
+
+  function launchConfetti() {
+    const canvas = el.confetti;
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    confettiToken += 1;
+    const token = confettiToken;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas.hidden = false;
+
+    const colors = ["#bd1f35", "#c88a1a", "#0c3b32", "#1b6b57", "#f4e2b6", "#265d8a"];
+    const particles = Array.from({ length: 130 }, () => ({
+      x: Math.random() * width,
+      y: -20 - Math.random() * height * 0.4,
+      vx: (Math.random() - 0.5) * 2.6,
+      vy: 2 + Math.random() * 3.8,
+      size: 5 + Math.random() * 8,
+      rotation: Math.random() * Math.PI,
+      rotationSpeed: (Math.random() - 0.5) * 0.22,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      round: Math.random() > 0.7
+    }));
+
+    const started = performance.now();
+
+    function frame(now) {
+      if (token !== confettiToken) return;
+      const elapsed = now - started;
+      context.clearRect(0, 0, width, height);
+
+      particles.forEach((particle) => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy += 0.025;
+        particle.rotation += particle.rotationSpeed;
+
+        context.save();
+        context.translate(particle.x, particle.y);
+        context.rotate(particle.rotation);
+        context.fillStyle = particle.color;
+        if (particle.round) {
+          context.beginPath();
+          context.arc(0, 0, particle.size / 2, 0, Math.PI * 2);
+          context.fill();
+        } else {
+          context.fillRect(-particle.size / 2, -particle.size / 3, particle.size, particle.size / 1.7);
+        }
+        context.restore();
+      });
+
+      if (elapsed < 4600) {
+        window.requestAnimationFrame(frame);
+      } else {
+        hideConfetti();
+      }
+    }
+
+    window.requestAnimationFrame(frame);
+  }
+
+  function hideConfetti() {
+    confettiToken += 1;
+    el.confetti.hidden = true;
+    const context = el.confetti.getContext("2d");
+    if (context) context.clearRect(0, 0, el.confetti.width, el.confetti.height);
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".mode-option").forEach((button) => {
+      button.addEventListener("click", () => selectMode(button.dataset.mode));
+    });
+
+    el.modes.addEventListener("keydown", (event) => {
+      if (!["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      const modes = Object.keys(MODES);
+      const current = modes.indexOf(state.mode);
+      const direction = (event.key === "ArrowDown" || event.key === "ArrowRight") ? 1 : -1;
+      const next = modes[(current + direction + modes.length) % modes.length];
+      selectMode(next);
+      const nextButton = document.querySelector('.mode-option[data-mode="' + next + '"]');
+      if (nextButton) nextButton.focus();
+    });
+
+    el.startBtn.addEventListener("click", () => startGame(state.mode));
+    el.backBtn.addEventListener("click", exitToStart);
+    el.nextBtn.addEventListener("click", nextQuestion);
+    el.fiftyBtn.addEventListener("click", useFifty);
+    el.timeBtn.addEventListener("click", useTime);
+    el.skipBtn.addEventListener("click", useSkip);
+    el.replayBtn.addEventListener("click", () => startGame(state.mode));
+    el.changeModeBtn.addEventListener("click", exitToStart);
+
+    el.soundBtn.addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      storageSet("cuadra-sound", state.soundOn ? "on" : "off");
+      renderSound();
+      if (state.soundOn) playTone("pop");
+    });
+
+    el.options.addEventListener("click", (event) => {
+      const button = event.target.closest(".option");
+      if (!button || button.disabled || state.answered) return;
+      selectAnswer(Number(button.dataset.index), "click");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (el.gameView.hidden || state.answered) return;
+
+      const number = Number(event.key);
+      if (number >= 1 && number <= 4) {
+        const button = el.options.querySelector('.option[data-index="' + (number - 1) + '"]');
+        if (button && !button.disabled) {
+          event.preventDefault();
+          selectAnswer(number - 1, "key");
+        }
+      }
+    });
+  }
+
+  state.soundOn = storageGet("cuadra-sound", "on") !== "off";
+  bindEvents();
+  renderSound();
+  selectMode("sprint");
+})();
+</script>
+
+
+</body></html>
