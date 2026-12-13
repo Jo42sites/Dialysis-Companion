@@ -2268,3 +2268,31 @@ main section[id], main [id="faq"], #care-plan, #family { scroll-margin-top: 104p
 .emergency-checker, .emergency-checker form, .emergency-checker .wrap {
   width: 100% !important; max-width: none !important; margin-inline: 0 !important;
 }
+
+/* ============================================================
+   Compact page headers — content starts at the top of the page
+   ============================================================ */
+.subpage-hero { padding: .85rem 0 .9rem; }
+.subpage-hero .eyebrow { display: none; }
+.subpage-hero h1 {
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  line-height: 1.06; letter-spacing: -.03em; margin: 0 0 .3rem;
+}
+.subpage-hero .hero-note { font-size: .74rem; max-width: none; }
+.subpage-hero .hero-note br { display: none; }
+.subpage-hero .topic-hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(210px, .55fr);
+  gap: 1rem; align-items: stretch;
+}
+.subpage-hero .topic-hero-card {
+  min-height: 0; padding: .85rem 1.05rem; justify-content: center; border-radius: 14px;
+}
+.subpage-hero .topic-hero-card .topic-hero-icon { display: none; }
+.subpage-hero .topic-hero-card .topic-hero-kicker { margin-bottom: .2rem; font-size: .6rem; }
+.subpage-hero .topic-hero-title { font-size: 1.02rem; margin: 0 0 .45rem; }
+.subpage-hero .topic-hero-tags { margin-top: 0; gap: .35rem; }
+.subpage-hero .topic-hero-call { min-height: 34px; padding: .35rem .8rem; font-size: .74rem; }
+@media (max-width: 760px) {
+  .subpage-hero .topic-hero-grid { grid-template-columns: 1fr; }
+  .subpage-hero .topic-hero-card { display: none; }
+}

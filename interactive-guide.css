@@ -225,3 +225,12 @@
 .symptom-option { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .symptom-option:hover { border-color: var(--teal); }
 .symptom-option:has(input:checked) { background: var(--teal-soft); border-color: var(--teal); }
+
+/* Compact labs header */
+.health-guide-hero { margin: 0 0 .45rem; padding: 0; }
+.health-guide-hero .account-eyebrow { display: none; }
+.health-guide-hero h1 { font-size: clamp(1.35rem, 2.6vw, 1.85rem); margin: 0 0 .2rem; letter-spacing: -.03em; }
+.health-guide-hero .privacy-note {
+  padding: 0; border: 0; background: none; box-shadow: none;
+  font-size: .72rem; line-height: 1.4;
+}
