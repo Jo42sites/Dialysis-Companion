@@ -41,3 +41,6 @@ informative/build/testseq/
 informative/build/ffencode.log
 informative/build/encode
 informative/build/probe
+
+# macOS
+.DS_Store

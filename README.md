@@ -42,7 +42,7 @@ Keep the project files together in one folder:
 
 | File | Purpose |
 | --- | --- |
-| `index.html`, `dialysis.html`, `daily-care.html`, `emergency.html`, `philhealth.html`, `support.html`, `styles.css`, `app.js` | Patient and family guide |
+| `index.html`, `session.html`, `daily-care.html`, `emergency.html`, `philhealth.html`, `support.html`, `faq.html`, `card.html`, `styles2.css`, `app2.js` | Patient and family guide (`access.html` redirects to the access-care tab of `session.html`) |
 | `account.html`, `account.css`, `interactive-guide.css`, `interactive-guide.js` | Browser-only interactive labs and symptoms guide |
 | `admin.html`, `admin.css`, `admin.js` | Protected site administration |
 | `records.html`, `records.css`, `records.js` | Private HD patient record book |
