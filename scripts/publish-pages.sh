@@ -12,6 +12,7 @@ cd "$repo_root"
 cp ./*.html "$tmp"/
 rm -f "$tmp/records.html" "$tmp/admin.html"
 cp ./*.css "$tmp"/
+rm -f "$tmp/records.css" "$tmp/admin.css"
 cp ./*.js "$tmp"/
 rm -f "$tmp/records.js" "$tmp/admin.js"
 touch "$tmp/.nojekyll"
