@@ -2280,19 +2280,9 @@ main section[id], main [id="faq"], #care-plan, #family { scroll-margin-top: 104p
 }
 .subpage-hero .hero-note { font-size: .74rem; max-width: none; }
 .subpage-hero .hero-note br { display: none; }
-.subpage-hero .topic-hero-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(210px, .55fr);
-  gap: 1rem; align-items: stretch;
-}
-.subpage-hero .topic-hero-card {
-  min-height: 0; padding: .85rem 1.05rem; justify-content: center; border-radius: 14px;
-}
-.subpage-hero .topic-hero-card .topic-hero-icon { display: none; }
-.subpage-hero .topic-hero-card .topic-hero-kicker { margin-bottom: .2rem; font-size: .6rem; }
-.subpage-hero .topic-hero-title { font-size: 1.02rem; margin: 0 0 .45rem; }
-.subpage-hero .topic-hero-tags { margin-top: 0; gap: .35rem; }
-.subpage-hero .topic-hero-call { min-height: 34px; padding: .35rem .8rem; font-size: .74rem; }
-@media (max-width: 760px) {
-  .subpage-hero .topic-hero-grid { grid-template-columns: 1fr; }
-  .subpage-hero .topic-hero-card { display: none; }
-}
+.subpage-hero .topic-hero-grid { grid-template-columns: 1fr; gap: 0; }
+.subpage-hero .topic-hero-card { display: none; }
+
+/* Content sections sit closer together on the guide pages */
+.v2-doc .section { padding: 28px 0; }
+.v2-doc .section-head { margin-bottom: 12px; }
