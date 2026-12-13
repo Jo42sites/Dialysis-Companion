@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tl" data-lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public educational dialysis symptom and lab-result guide for patients and families.">
+  <meta name="theme-color" content="#0d6b61">
+  <title>Gabay sa Labs at Sintomas | Dialysis Companion</title>
+  <link rel="stylesheet" href="styles2.css?v=20261205f">
+  <link rel="stylesheet" href="account.css?v=20261205f">
+  <link rel="stylesheet" href="interactive-guide.css?v=20261205f">
+  <script src="interactive-guide.js?v=20261205f" defer></script>
+<style>
+  /* inline so a cached stylesheet cannot undo it */
+  .main-nav a { font-weight: 500; }
+  .main-nav a[href="records.html"] { font-weight: 800; }
+  .v2-card strong { font-weight: 500; }
+  .v2-card[href="records.html"] strong { font-weight: 800; }
+</style>
+</head>
+<body class="account-page interactive-guide-page">
+  <a class="skip-link" href="#main">Lumaktaw sa nilalaman / Skip to content</a>
+  <div class="utility-bar">
+    <div class="wrap utility-inner">
+      <div class="utility-note">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="long"><span class="tl">Gabay na pang-edukasyon</span><span class="en">Educational guide only</span></span>
+        <span class="short"><span class="tl">Gabay</span><span class="en">Guide</span></span>
+        <span class="sr-only">Hindi ito kapalit ng payo ng doktor.</span>
+      </div>
+      <div class="utility-actions">
+        <button class="util-btn" type="button" id="printGuide" title="Print this guide"><span class="tl">I-print</span><span class="en">Print</span></button>
+        <div class="guide-language-switch" role="group" aria-label="Language">
+          <button type="button" data-guide-lang="tl" aria-pressed="true">Tagalog</button>
+          <button type="button" data-guide-lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+    <a class="brand" href="index.html#top" aria-label="Dialysis Companion home">
+      <span class="account-brand-icon" aria-hidden="true">+</span>
+      <span><span class="brand-name">Dialysis Companion</span><span class="brand-sub">Nurse Jo42</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Pangunahing menu / Main menu">
+      <a href="index.html"><span class="tl">Simula</span><span class="en">Home</span></a>
+      <a href="session.html"><span class="tl">Dialysis session</span><span class="en">Dialysis session</span></a>
+      <a href="daily-care.html"><span class="tl">Pagkain at kalusugan</span><span class="en">Food & health</span></a>
+      <a href="account.html" aria-current="page"><span class="tl">Gabay sa Labs at Sintomas</span><span class="en">Labs &amp; symptoms</span></a>
+      <a href="emergency.html"><span class="tl">Emergency</span><span class="en">Emergency</span></a>
+      <a href="support.html"><span class="tl">Suporta</span><span class="en">Support</span></a>
+        <a href="card.html"><span class="tl">Dialysis card</span><span class="en">Dialysis card</span></a>
+      <a href="card.html"><span class="tl">Dialysis card</span><span class="en">Dialysis card</span></a>
+      
+      <a href="philhealth.html"><span class="tl">PhilHealth</span><span class="en">PhilHealth</span></a>
+      <a href="faq.html">FAQ</a>
+      <a href="records.html">HD records</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:.5rem">
+      <a class="header-cta" href="tel:911">911</a>
+      <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buksan ang menu / Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="mobile-menu-grid">
+        <a href="index.html"><span class="tl">Simula</span><span class="en">Home</span></a>
+        <a href="session.html"><span class="tl">Dialysis session</span><span class="en">Dialysis session</span></a>
+        <a href="daily-care.html"><span class="tl">Pagkain at kalusugan</span><span class="en">Food & health</span></a>
+        <a href="account.html" aria-current="page"><span class="tl">Gabay sa Labs at Sintomas</span><span class="en">Labs &amp; symptoms</span></a>
+        <a href="emergency.html"><span class="tl">Emergency</span><span class="en">Emergency</span></a>
+        <a href="support.html"><span class="tl">Suporta</span><span class="en">Support</span></a>
+        <a href="card.html"><span class="tl">Dialysis card</span><span class="en">Dialysis card</span></a>
+        <a href="philhealth.html"><span class="tl">PhilHealth</span><span class="en">PhilHealth</span></a>
+        <a href="records.html">HD patient records</a>
+      <a href="faq.html">FAQ</a>
+      </div>
+      <div class="mobile-menu-foot">
+        <span class="menu-lang"><span class="tl">Wika</span><span class="en">Language</span></span>
+        <div class="guide-language-switch" role="group" aria-label="Language">
+          <button type="button" data-guide-lang="tl" aria-pressed="true">Tagalog</button>
+          <button type="button" data-guide-lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="health-guide-wrap">
+    <section class="hero subpage-hero" id="top">
+      <div class="wrap">
+        <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="tl">Gabay para sa pasyente at pamilya</span><span class="en">Patient &amp; family guide</span></div>
+        <h1><span class="tl">Gabay sa Labs at Sintomas</span><span class="en">Labs &amp; symptoms guide</span></h1>
+        <p class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></svg><span><span class="tl">Gabay lamang ito, hindi diagnosis o kapalit ng payo ng doktor.</span><span class="en">This is a guide only, not a diagnosis or a substitute for medical advice.</span></span></p>
+      </div>
+    </section>
+
+    <div class="health-guide-grid">
+      <section class="health-tool-card symptom-guide-card" aria-labelledby="symptomTitle">
+        <div class="health-tool-heading">
+          <span class="health-tool-icon symptom-icon" aria-hidden="true">♡</span>
+          <div>
+            <p class="account-eyebrow"><span class="tl">GABAY SA SINTOMAS</span><span class="en">SYMPTOM GUIDE</span></p>
+            <h2 id="symptomTitle"><span class="tl">Ano ang nararamdaman?</span><span class="en">What are you experiencing?</span></h2>
+          </div>
+        </div>
+
+        <section class="lab-result-tool" aria-labelledby="labResultHeading">
+          <h3 id="labResultHeading"><span class="tl">Mga resulta sa lab ng HD na minarkahang abnormal</span><span class="en">HD lab results marked abnormal</span></h3>
+          <p class="lab-result-intro"><span class="tl">Gamitin ang reference range ayon sa iyong report o target na resulta ng HD team.</span><span class="en">Use the reference range on your report, or the target set by your HD team.</span></p>
+          <form id="labForm" class="lab-result-form">
+            <fieldset class="lab-result-row" data-lab="hemoglobin">
+              <legend>Hemoglobin (Hb)</legend>
+              <div class="lab-range-choices">
+                <label class="lab-range-choice"><input type="checkbox" name="lab-hemoglobin" value="below" data-test="hemoglobin"><span class="tl">Mas mababa</span><span class="en">Below</span></label>
+                <label class="lab-range-choice"><input type="checkbox" name="lab-hemoglobin" value="above" data-test="hemoglobin"><span class="tl">Mas mataas</span><span class="en">Above</span></label>
+                <button class="lab-choice-clear" type="button" data-clear-lab="hemoglobin" aria-label="Alisin ang pinili / Clear selection"></button>
+              </div>
+            </fieldset>
+            <fieldset class="lab-result-row" data-lab="potassium">
+              <legend>Potassium</legend>
+              <div class="lab-range-choices">
+                <label class="lab-range-choice"><input type="checkbox" name="lab-potassium" value="below" data-test="potassium"><span class="tl">Mas mababa</span><span class="en">Below</span></label>
+                <label class="lab-range-choice"><input type="checkbox" name="lab-potassium" value="above" data-test="potassium"><span class="tl">Mas mataas</span><span class="en">Above</span></label>
+                <button class="lab-choice-clear" type="button" data-clear-lab="potassium" aria-label="Alisin ang pinili / Clear selection"></button>
+              </div>
+            </fieldset>
+            <fieldset class="lab-result-row" data-lab="phosphorus">
+              <legend>Phosphorus / phosphate</legend>
+              <div class="lab-range-choices">
+                <label class="lab-range-choice"><input type="checkbox" name="lab-phosphorus" value="below" data-test="phosphorus"><span class="tl">Mas mababa</span><span class="en">Below</span></label>
+                <label class="lab-range-choice"><input type="checkbox" name="lab-phosphorus" value="above" data-test="phosphorus"><span class="tl">Mas mataas</span><span class="en">Above</span></label>
+                <button class="lab-choice-clear" type="button" data-clear-lab="phosphorus" aria-label="Alisin ang pinili / Clear selection"></button>
+              </div>
+            </fieldset>
+            <fieldset class="lab-result-row" data-lab="calcium">
+              <legend>Calcium</legend>
+              <div class="lab-range-choices">
+                <label class="lab-range-choice"><input type="checkbox" name="lab-calcium" value="below" data-test="calcium"><span class="tl">Mas mababa</span><span class="en">Below</span></label>
+                <label class="lab-range-choice"><input type="checkbox" name="lab-calcium" value="above" data-test="calcium"><span class="tl">Mas mataas</span><span class="en">Above</span></label>
+                <button class="lab-choice-clear" type="button" data-clear-lab="calcium" aria-label="Alisin ang pinili / Clear selection"></button>
+              </div>
+            </fieldset>
+            <fieldset class="lab-result-row" data-lab="albumin">
+              <legend>Albumin</legend>
+              <div class="lab-range-choices">
+                <label class="lab-range-choice"><input type="checkbox" name="lab-albumin" value="below" data-test="albumin"><span class="tl">Mas mababa</span><span class="en">Below</span></label>
+                <label class="lab-range-choice"><input type="checkbox" name="lab-albumin" value="above" data-test="albumin"><span class="tl">Mas mataas</span><span class="en">Above</span></label>
+                <button class="lab-choice-clear" type="button" data-clear-lab="albumin" aria-label="Alisin ang pinili / Clear selection"></button>
+              </div>
+            </fieldset>
+            <fieldset class="lab-result-row" data-lab="uricAcid">
+              <legend>Uric acid</legend>
+              <div class="lab-range-choices">
+                <label class="lab-range-choice"><input type="checkbox" name="lab-uric-acid" value="below" data-test="uricAcid"><span class="tl">Mas mababa</span><span class="en">Below</span></label>
+                <label class="lab-range-choice"><input type="checkbox" name="lab-uric-acid" value="above" data-test="uricAcid"><span class="tl">Mas mataas</span><span class="en">Above</span></label>
+                <button class="lab-choice-clear" type="button" data-clear-lab="uricAcid" aria-label="Alisin ang pinili / Clear selection"></button>
+              </div>
+            </fieldset>
+            <fieldset class="lab-result-row" data-lab="bun">
+              <legend>BUN / urea</legend>
+              <div class="lab-range-choices">
+                <label class="lab-range-choice"><input type="checkbox" name="lab-bun" value="below" data-test="bun"><span class="tl">Mas mababa</span><span class="en">Below</span></label>
+                <label class="lab-range-choice"><input type="checkbox" name="lab-bun" value="above" data-test="bun"><span class="tl">Mas mataas</span><span class="en">Above</span></label>
+                <button class="lab-choice-clear" type="button" data-clear-lab="bun" aria-label="Alisin ang pinili / Clear selection"></button>
+              </div>
+            </fieldset>
+            <fieldset class="lab-result-row" data-lab="glucose">
+              <legend>Blood glucose / sugar</legend>
+              <div class="lab-range-choices">
+                <label class="lab-range-choice"><input type="checkbox" name="lab-glucose" value="below" data-test="glucose"><span class="tl">Mas mababa</span><span class="en">Below</span></label>
+                <label class="lab-range-choice"><input type="checkbox" name="lab-glucose" value="above" data-test="glucose"><span class="tl">Mas mataas</span><span class="en">Above</span></label>
+                <button class="lab-choice-clear" type="button" data-clear-lab="glucose" aria-label="Alisin ang pinili / Clear selection"></button>
+              </div>
+            </fieldset>
+            <button class="account-button" type="submit"><span class="tl">Tingnan ang mga rekomendasyon</span><span class="en">Show recommendations</span></button>
+          </form>
+          <div id="labResult" class="health-result" role="status" aria-live="polite" hidden>
+            <h4 id="labResultTitle"></h4>
+            <p id="labResultText"></p>
+            <div id="labResultDetails" class="symptom-details"></div>
+          </div>
+        </section>
+
+        <form id="symptomForm" class="symptom-form">
+          <fieldset>
+            <legend><span class="tl">Gabay sa Sintomas — ano ang nararamdaman?</span><span class="en">Symptom guide — what are you experiencing?</span></legend>
+            <label class="symptom-option urgent-option"><input type="checkbox" name="symptom" value="chest"><span><span class="tl">Pananakit o bigat ng dibdib</span><span class="en">Chest pain or pressure</span></span></label>
+            <label class="symptom-option urgent-option"><input type="checkbox" name="symptom" value="breathing"><span><span class="tl">Matinding hirap huminga</span><span class="en">Severe trouble breathing</span></span></label>
+            <label class="symptom-option urgent-option"><input type="checkbox" name="symptom" value="faint"><span><span class="tl">Nahimatay, seizure, o biglaang pagkalito</span><span class="en">Fainting, seizure, or sudden confusion</span></span></label>
+            <label class="symptom-option urgent-option"><input type="checkbox" name="symptom" value="bleeding"><span><span class="tl">Matinding pagdurugo o hindi humihintong pagdurugo sa access</span><span class="en">Severe bleeding or bleeding from access that will not stop</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="dizzy"><span><span class="tl">Nahihilo o parang mahihimatay</span><span class="en">Dizziness or feeling faint</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="highBP"><span><span class="tl">Mataas na blood pressure ayon sa aking care plan</span><span class="en">Blood pressure is high according to my care plan</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="access"><span><span class="tl">Lagnat/panginginig o pamumula, init, pamamaga, o nana sa dialysis access</span><span class="en">Fever/chills or redness, warmth, swelling, or drainage at dialysis access</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="palpitations"><span><span class="tl">Bagong iregular o mabilis na tibok ng puso</span><span class="en">New irregular or racing heartbeat</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="missed"><span><span class="tl">Hindi nakadalo o hindi natapos ang dialysis</span><span class="en">Missed or could not complete dialysis</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="swelling"><span><span class="tl">Bagong pamamaga o mabilis na pagbigat</span><span class="en">New swelling or rapid weight gain</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="cramps"><span><span class="tl">Pulikat habang o pagkatapos ng dialysis</span><span class="en">Cramps during or after dialysis</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="nausea"><span><span class="tl">Pagduduwal o pagsusuka</span><span class="en">Nausea or vomiting</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="itch"><span><span class="tl">Pangangati</span><span class="en">Itching</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="fatigue"><span><span class="tl">Hindi pangkaraniwang pagkapagod o panghihina</span><span class="en">Unusual tiredness or weakness</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="headache"><span><span class="tl">Sakit ng ulo</span><span class="en">Headache</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="pale"><span><span class="tl">Kapansin-pansing pamumutla</span><span class="en">Noticeably pale skin</span></span></label>
+            <label class="symptom-option"><input type="checkbox" name="symptom" value="joint"><span><span class="tl">Biglaang masakit, mapula, mainit, o namamagang kasukasuan (posibleng gout flare)</span><span class="en">Sudden painful, red, warm, or swollen joint (possible gout flare)</span></span></label>
+          </fieldset>
+          <label class="other-symptom-label" for="otherSymptom"><span class="tl">Iba pang nararamdaman? I-type dito</span><span class="en">Something else? Describe it here</span></label>
+          <textarea id="otherSymptom" name="otherSymptom" rows="3" maxlength="180" placeholder="Hal. pamamanhid / e.g., numbness"></textarea>
+          <p class="other-symptom-hint"><span class="tl">Para sa inilagay na sintomas, magbibigay ang gabay ng pangkalahatang hakbang lamang—hindi diagnosis.</span><span class="en">For a custom symptom, the guide gives general safety steps only—not a diagnosis.</span></p>
+          <button class="account-button" type="submit"><span class="tl">Tingnan ang susunod na hakbang</span><span class="en">Show next steps</span></button>
+        </form>
+
+        <div id="symptomResult" class="health-result" role="status" aria-live="polite" hidden>
+          <h3 id="symptomResultTitle"></h3>
+          <p id="symptomResultText"></p>
+          <div id="symptomDetails" class="symptom-details"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="health-guide-note">
+      <h2><span class="tl">Laging sundin ang planong ibinigay ng iyong dialysis team</span><span class="en">Follow the plan from your dialysis team</span></h2>
+      <p><span class="tl">Huwag baguhin ang gamot, iron/epoetin, fluid limit, pagkain, o dialysis schedule batay lamang sa gabay na ito. Ibahagi agad sa care team ang abnormal o critical na resulta at anumang bago o lumalalang sintomas.</span><span class="en">Do not change medicines, iron/epoetin, fluid limits, diet, or dialysis schedule based only on this guide. Promptly share abnormal or critical results and any new or worsening symptoms with your care team.</span></p>
+      <p class="guide-sources"><span class="tl">Karagdagang impormasyon:</span><span class="en">More information:</span>
+        <a href="https://www.niddk.nih.gov/health-information/kidney-disease/anemia" target="_blank" rel="noopener noreferrer">NIDDK: Anemia in CKD</a> ·
+        <a href="https://www.kidney.org/kidney-topics/gout-and-kidney-disease" target="_blank" rel="noopener noreferrer">National Kidney Foundation: Gout and Kidney Disease</a> ·
+        <a href="https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis/eating-nutrition" target="_blank" rel="noopener noreferrer">NIDDK: Eating & Nutrition for Hemodialysis</a> ·
+        <a href="https://www.kidney.org/kidney-topics/phosphorus-and-your-ckd-diet" target="_blank" rel="noopener noreferrer">National Kidney Foundation: Phosphorus and CKD Diet</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="account-footer"><a href="index.html">Dialysis Companion</a> · <span class="tl">Gabay na pang-edukasyon</span><span class="en">Educational guide</span></footer>
+</body>
+</html>
