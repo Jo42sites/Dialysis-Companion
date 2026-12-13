@@ -6,7 +6,7 @@
   <meta name="description" content="Learn about dialysis, dialysis-day routines, and access care.">
   <meta name="theme-color" content="#0d6b61">
   <title>Rutina para sa Session | Dialysis Companion</title>
-  <link rel="stylesheet" href="styles2.css?v=20261205d">
+  <link rel="stylesheet" href="styles2.css?v=20261205e">
 <style>
   /* inline so a cached stylesheet cannot undo it */
   .main-nav a { font-weight: 500; }
@@ -326,13 +326,13 @@
   <div class="print-area" id="printArea" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-top" type="button" id="backToTop" aria-label="Bumalik sa itaas / Back to top"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
-  <script src="app2.js?v=20261205d"></script>
+  <script src="app2.js?v=20261205e"></script>
 <script>
   /* Always land on the page tabs instead of a remembered scroll position */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('load', function () {
     var nav = document.getElementById('pages');
-    if (nav) nav.scrollIntoView({ block: 'start' });
+    window.scrollTo(0, 0);
   });
 </script>
 <script>
@@ -341,7 +341,7 @@
     function show(id) {
       document.querySelectorAll('.page-panel').forEach(function (p) { p.hidden = p.id !== id; });
       links.forEach(function (l) { var on = l.getAttribute('data-panel') === id; l.classList.toggle('active', on); l.style.background = on ? '#0d6b61' : '#fff'; l.style.borderColor = on ? '#0d6b61' : '#c9c1ae'; l.style.color = on ? '#fff' : '#17312e'; });
-      var nav = document.getElementById('pages'); if (nav) nav.scrollIntoView({block:'start'});
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
     links.forEach(function (l) {
       l.addEventListener('click', function (e) { e.preventDefault(); show(l.getAttribute('data-panel')); });
