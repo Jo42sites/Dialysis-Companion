@@ -9,6 +9,15 @@ families, with a unit-based hemodialysis (HD) record manager for care teams.
 > an official medical record, and it does not replace advice from a qualified
 > healthcare professional. Clinical decisions remain with the patient's care team.
 
+## Live links
+
+- **Website (patient guide + HD records):** <https://dialysisform.com>
+- **API:** <https://api.dialysisform.com> (`/api/health` for status)
+- **Guide preview (GitHub Pages, no records app):** <https://jo42sites.github.io/Dialysis-Companion/>
+
+The preview is rebuilt from this repository and contains only the public guide
+pages; the HD records app is served exclusively from the main site.
+
 ## At a glance
 
 - **Patient and family guide:** practical information about dialysis, access,
